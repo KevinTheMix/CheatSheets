@@ -57,6 +57,7 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 * `Alt + Shift + Left/Right` = shrink/expand selection
 * `Alt + Shift + Up/Down` = copy line up/down
 * `Alt + Mouse scroll` = scroll faster
+* `Ctrl + ^` = insert tab at beginning of current cursor/selection
 * `Ctrl + :` (aka `Ctrl + /`) = toggle comments
 * `Ctrl + ,` = Settings (also via gear icon at the bottom-left or via _File > Preferences > Settings_)
 * `Ctrl + ù` = toggle Terminal

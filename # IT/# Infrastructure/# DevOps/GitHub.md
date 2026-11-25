@@ -5,7 +5,7 @@ GitHub is a web platform hosting (mostly software) projects using Git.
 ## Quick Tips
 
 * Uploading an (existing) local repo to GitHub:
-  1. create a repo on GitHub via website or [CLI](https://cli.github.com)
+  1. create a repo on GitHub (via web GUI or [CLI](<#cli>))
   2. add a remote using the URL provided by GitHub on creation (eg `git remote add origin "https://github.com/{user}/{repository}"`)
   3. push local onto remote repo (eg `git push origin master`)
 * Set repo/global e-mail to [GitHub e-mail](https://github.com/settings/emails) (or use anonymous one if enabled)
@@ -13,8 +13,12 @@ GitHub is a web platform hosting (mostly software) projects using Git.
 
 ## Glossary
 
+* *CONTRIBUTING.md* (*optional*) = contribution guidelines, linked by GitHub when opening issues/pull requests (in root, *docs* or *.github* folder)
+* *pull_request_template.md* (*optional*) = default pull request description pre-filled by GitHub (in root, *docs* or *.github* folder, case-insensitive, also *.txt*)
+  * *PULL_REQUEST_TEMPLATE\\* = folder (in same locations) holding multiple templates, picked via `?template=<file>.md` URL query parameter (no chooser UI for pull requests)
+  * Read from default branch
 * **Dependabot** = (user created, now GitHub-maintained) bot that opens pull requests to update vulnerable/outdated dependencies (eg npm, pip, Maven, NuGet, Docker, GitHub Actions)
-  * *.github\dependabot.yml* = **optional** config for **version updates** (ecosystem, directory, schedule), read from default branch
+  * *.github\dependabot.yml* (*optional*) = config for **version updates** (ecosystem, directory, schedule), read from default branch
   * **Alerts** = notify about vulnerable dependencies (enabled in *Settings > Advanced Security*)
   * **Security updates** = automatic pull requests fixing alerted dependencies, no config file needed
   * **Version updates** = scheduled pull requests keeping dependencies current, need *dependabot.yml*
@@ -24,7 +28,7 @@ GitHub is a web platform hosting (mostly software) projects using Git.
   * Create/generate (ask AI) a *config* file in same *.ssh* folder that sets a host alias, references private SSH key file, and probably `Port 443` (since most companies firewall block default 22)
   * Go to GitHub repo (use private browsing if necessary) > *Settings > Deploy keys*, set a title (eg *Work computer*), paste content of SSH public key (also check *Allow write access*)
   * If the repo is public and already cloned, it must be locally configured to use SSH, not HTTPS (check what `git remote get-url origin` displays, run `git remote set-url origin git@<host_alias>:<user>/<repo>.git` if HTTPS)
-  * If the repo is private, it must now be cloned, using `git clone git@<host>:<user>/<repo>.git` where *host* is the Host title field defined in the config file
+  * If the repo is private, it must now be cloned, using `git clone git@<host>:<user>/<repo>.git` where *host* is Host title field defined in config file
   * Test using `ssh -T git@<host_alias>` & `git remote -v`
 * **GitHub Actions** = (disable-able) CI/CD workflow feature to produce releases (artifacts), processed by short-term GitHub virtual machines (up to some alloted compute time)
   * Any *.yml*/*.yaml* file directly in `.github\workflows\` (no subfolders) is picked up automatically once pushed to GitHub
@@ -66,3 +70,17 @@ GitHub is a web platform hosting (mostly software) projects using Git.
     * *Pushes*
     * *Issues*
     * *Danger Zone*
+
+## [CLI](https://cli.github.com)
+
+* `gh auth login` = authenticate, interactive prompts for host/protocol/auth method (browser device flow preselected), token saved in system credential store (plain text file fallback)
+  * `--hostname <host>` = target a GitHub Enterprise Server host
+  * `--web` = skip auth method prompt & use browser device flow (`--clipboard` copies one-time code)
+  * `--with-token` = read token (classic PAT) from stdin
+* `gh auth logout` = remove stored credentials (`--hostname <host>` to target a host)
+* `gh auth status` = show logged-in accounts & token state
+* `gh repo create <name>` = create a repo (interactive if no option given)
+  * `--clone` = clone new repo locally
+  * `--private`/`--public`/`--internal` = set visibility
+  * `--push` = push current local repo (needs `--source`)
+  * `--source <path>` = use existing local repo as source (adds `origin` remote)

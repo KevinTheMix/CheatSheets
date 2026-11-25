@@ -211,7 +211,7 @@ Azure provides more than 100 services that enable you to do everything from runn
 * **Locks** = prevent accidental deletion and/or modification by locking down resource/group/subscription-scoped configuration (à la Unix `chattr ±i`) so that even owner cannot perform certain operations, in conjunction with RBAC
   * Only Owner & User Access Administrator built-in roles can manage locks
 * **Managed Identity** = application account tied to a specific service
-* **Microsoft Entra** = family of identity & network access products, let organizations implement Zero Trust security strategy, and verify/validate/check identity & permissions, OAuth/OIDC
+* **Microsoft Entra (ID)** (formerly Azure Active Directory) = family of identity & network access products, let organizations implement Zero Trust security strategy, and verify/validate/check identity & permissions, OAuth/OIDC
 * **Role-Based Access Control** (RBAC) = authorization system built on Azure Resource Manager, designed for fine-grained access management of resources
 * **Role** = collection of actions that assigned identities will be able to perform (ie Microsoft default or custom named permissions, eg _DB Admin_ role can create/update a DB)
 * **Role Assignment** = combination of role definition + security principal + scope

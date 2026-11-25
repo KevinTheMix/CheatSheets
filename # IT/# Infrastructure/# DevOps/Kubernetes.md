@@ -7,6 +7,7 @@ Based on an internal Google product called Borg open-sourced in 2014.
 
 * Kubernetes is mature in Linux, less mature in Windows
 * Can run on-premise, in public cloud or in a hybrid environment
+* A CronJob has no container (hence no shell), but can be triggered manually (which creates a Job and a Pod)
 * Implement Progressive Delivery via tools like Argo Rollouts or Flagger that automatically roll back if error rates spike
 * Drawbacks = complexity (distributed system requires expertise to setup/operate), costs (high upfront cost, requires minimum level of resources to run & support all its features)
 * Some complexity can be offloaded to a managed Kubernetes cloud service (eg Microsoft AKS, Amazon EKS, Google GKE) to avoid handling underlying infrastructure & expertise (eg setting up control plane, scaling, maintenance)
@@ -47,7 +48,8 @@ Based on an internal Google product called Borg open-sourced in 2014.
 * **Ingress** = API object/resource acting like a reverse proxy/router deciding where (ie which service) to send inbound external HTTP requests based on rules traffic (host or path-based routing, TLS/SSL termination, à la YARP)
 * **Kube** = informal shorthand for a cluster, a component or Kubernetes itself
 * **kube-proxy** = network proxy that runs on each worker node to route traffic to correct pods, and provides load-balancing to make sure traffic is evenly distributed across pods
-* **Kubelet** = daemon running on each node that ensures containers described in PodSpecs obtained through various sources are running/healthy in a pod (communicate with control plane to receive instructions on desired pods state)
+* **Kubelet** = daemon/Worker running on every worker node that ensures containers assigned to that node (described in PodSpecs) are running/healthy as K8s expects
+  * They communicate with control plane to receive instructions on desired pods state
 * **Kubernetes API** = application that serves functionality through a RESTful interface & stores cluster state
 * **Namespace** = a way to divide cluster resource between teams or environments
 * **Node** = (physical or virtual) machine/server in cluster that has daemons/services to host pods

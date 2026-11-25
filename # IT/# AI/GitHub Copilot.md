@@ -55,6 +55,7 @@ GitHub's AI development platform and agent runtimes, connecting IDE/CLI experien
 * `Ctrl + I` = **Dictate** to speech-to-text
 * `Ctrl + N` = New Chat
 * `Ctrl + Alt + ;` = **Models** (use *Auto* to get a 10% discount)
+* `Ctrl + Alt + B` = hide secondary side bar (closes chat panel)
 * `Ctrl + Shift + Enter` = **Send to New Chat**
 * **Configure Model** = configure effort (Balance/Efficiency/Intelligence)
 * **Configure Tools…** = enable/disable tools (built-in, MCP, extension) grouped by source; applies globally to all chat sessions using the default agent
