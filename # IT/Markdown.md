@@ -26,7 +26,7 @@
   3. 3
   4. 4
   * node
-* [Reference to same file header](#eof)
+* [Reference to same file header](#eof) (note: target header in lowercase)
 * [Reference to same flie complex header](#eof-&amp;-2) =  HTML encoded lower-kebap-case
 * [Reference to another file](<../Design Thinking.md>)
 * [URL containing spaces](<https://www.facebook.com/search/top/?q=game beurs>) =  use inner `<>` to handle spaces

@@ -5,21 +5,21 @@
 * Run `excel /x` to open a new isolated Excel instance/process
 * VBA to refresh just a range (not whole sheet): `ThisWorkbook.Sheets("KokoSheet").Range("A1:B2").Calculate`
 * **Change default format/template**
-  * In Excel, File > Options > _When creating new workbooks_ (note: only for new workbooks created from within Excel itself)
-  * In Windows, replace **EXCEL12.XLSX** template in _C:\Program Files\Microsoft Office\root\vfs\Windows\SHELLNEW_ (make backup first)
+  * In Excel, File > Options > *When creating new workbooks* (note: only for new workbooks created from within Excel itself)
+  * In Windows, replace **EXCEL12.XLSX** template in *C:\Program Files\Microsoft Office\root\vfs\Windows\SHELLNEW* (make backup first)
 * [excelisfun](https://www.youtube.com/@excelisfun)
 * [Find external links](https://www.ablebits.com/office-addins-blog/find-break-external-links-excel)
 * [Leila Gharani](https://www.youtube.com/@LeilaGharani) = Excel shortcut keys you SHOULD know! (2022.02.21, already absorbed)
 
 ## Glossary
 
-* _#N/A_ (Not Available) = means a value cannot be found (common in lookup formulas eg VLOOKUP/XLOOKUP/MATCH)
-* _#VALUE!_ = wrong type of data in formula (ie incompatible data types eg text instead of expected number)
-* _.xll_ = Excel Add-in implemented as a compiled Windows library (à la DLL) that extends Excel with custom functions/commands/integrations
+* *#N/A* (Not Available) = means a value cannot be found (common in lookup formulas eg VLOOKUP/XLOOKUP/MATCH)
+* *#VALUE!* = wrong type of data in formula (ie incompatible data types eg text instead of expected number)
+* *.xll* = Excel Add-in implemented as a compiled Windows library (à la DLL) that extends Excel with custom functions/commands/integrations
 * **Array** = block of values (ie cells group like a range or in-memory structure in VBA/Interop) handled as a single unit
 * **Excel-DNA** = .NET framework to generate XLL files (alternatively: Microsoft's Excel SDK in C/C++, PyXLL a Python Excel add-in itself)
 * **Macro** = perform action or automate tasks, can be run manually, from a button
-* **Running Object Table** (ROT) = system-wide COM registry where running COM servers (like a live _Excel.exe_) can publish themselves so clients can attach to an already running instance instead of a fresh one
+* **Running Object Table** (ROT) = system-wide COM registry where running COM servers (like a live *Excel.exe*) can publish themselves so clients can attach to an already running instance instead of a fresh one
 * **Spill** = when some values exceed their initial cell and overflow into adjacent ones
 * **Single-Threaded Apartment** (STA) = thread used by UI (coming from COM threading) on which all interactions must execute
 * **User-Defined Function** (UDF) = custom formula/function typically written in VBA (or C# via Excel-DNA) complementing built-in ones (eg SUM, VLOOKUP/XLOOKUP)
@@ -29,42 +29,45 @@
 ## (Alt) Menus
 
 * `A` = **Data**
-* `AT` = _Filter_ (turn header into sort/filter cell)
+  * `AT` = *Filter* (turn header into sort/filter cell)
+  * `AG` = *Group* Columns/Rows
+    * *Auto Outline* = let Excel determine formula-style columns/rows can be grouped
+  * `AU` = *Ungroup*
 * `D` = **Legacy**
-  * `DFS` = _Clear Filter_ (clears current selection for all filters)
+  * `DFS` = *Clear Filter* (clears current selection for all filters)
 * `E` = **Legacy**
-  * `ES` = _Paste Special_ (after copying some cells, or from outside Excel, same as `Ctrl + Alt + V`)
+  * `ES` = *Paste Special* (after copying some cells, or from outside Excel, same as `Ctrl + Alt + V`)
 * `F` = **File**
   * `FT` = **Options**
-    * _Advanced > Editing Options_ > untick 'Use system separators' to fix regional settings for Decimal/Thousands separators
-    * _Customize Ribbon > Customize the Ribbon_ > tick 'Developer' checkbox in right Main Tabs list to add Developer tab (for Macros)
+    * *Advanced > Editing Options* > untick 'Use system separators' to fix regional settings for Decimal/Thousands separators
+    * *Customize Ribbon > Customize the Ribbon* > tick 'Developer' checkbox in right Main Tabs list to add Developer tab (for Macros)
 * `H` = **Home**
-  * `HE` = (Editing >) _Clear_
-    * `HEA` = _Clear All_
-    * `HEF` = _Clear Formats_
-  * `HK` = _Comma Style_ (format as thousands separator, ideal for accounting large numbers)
+  * `HE` = (Editing >) *Clear*
+    * `HEA` = *Clear All*
+    * `HEF` = *Clear Formats*
+  * `HK` = *Comma Style* (format as thousands separator, ideal for accounting large numbers)
   * `HL` = (Styles >) **Conditional Formatting**
-    * `HLN` = _New Rule…_ (> _Use a formula (…)_ to color selected range depending on one column's cells value eg `=$C2="Value"`)
-    * `HLR` = _Manage Rules…_
+    * `HLN` = *New Rule…* (> *Use a formula (…)* to color selected range depending on one column's cells value eg `=$C2="Value"`)
+    * `HLR` = *Manage Rules…*
   * `HN` = (Number >) **Number Format**
-    * `HNS` = _Short Date_ (convert number to Short Date)
+    * `HNS` = *Short Date* (convert number to Short Date)
   * `HO` = (Cells >) **Format**
-    * `HOA` = _AutoFit Row Height_
-    * `HOH` = _Row Height…_
-    * `HOI` = _AutoFit Column Width_ (automatically adjust columns width to contained data, same as legacy `OCA`)
-    * `HOR` = _Rename Sheet_
-    * `HOW` = _Column Width…_
+    * `HOA` = *AutoFit Row Height*
+    * `HOH` = *Row Height…*
+    * `HOI` = *AutoFit Column Width* (automatically adjust columns width to contained data, same as legacy `OCA`)
+    * `HOR` = *Rename Sheet*
+    * `HOW` = *Column Width…*
 * `L` = **Developer** (after activating it in Options menu)
-  * `LAS` = _Macro Security_ (enable/disable macros, file extension must be `.xslm`)
+  * `LAS` = *Macro Security* (enable/disable macros, file extension must be `.xslm`)
 * `M` = **Formulas**
-  * `MH` = _Show Formulas_ (toggle formulas display)
-  * `MN` = _Name Manager_ (add/delete/edit cell names)
-  * `MMD` = _Define Name_
+  * `MH` = *Show Formulas* (toggle formulas display)
+  * `MN` = *Name Manager* (add/delete/edit cell names)
+  * `MMD` = *Define Name*
 * `P` = **Page Layout**
-  * `PRS` = _Set Print Area_ (select cells to print exclusively, `PRC` to clear)
-  * `PRC` = _Clear Print Area_
+  * `PRS` = *Set Print Area* (select cells to print exclusively, `PRC` to clear)
+  * `PRC` = *Clear Print Area*
 * `W` = **View**
-  * `WVG` = _Gridlines_ (toggle gridlines)
+  * `WVG` = *Gridlines* (toggle gridlines)
 
 ## Shortcuts
 
@@ -72,9 +75,9 @@ Note: shortcuts including numbers require holding `Shift` on EU keyboard as num 
 
 * Down/Up/Right/Left = `Enter`, `Shift + Enter`, `Tab`, `Shift + Tab`
 * `'` = Format cell value as string
-* `$` = coordinate _freeze_ when copy-pasting cells
-  * Eg _$A1_ = freeze a column's reference (when copy-pasting a cell horizontally)
-  * Eg _A$1_ = freeze a row's reference (when copy-pasting a cell vertically)
+* `$` = coordinate *freeze* when copy-pasting cells
+  * Eg *$A1* = freeze a column's reference (when copy-pasting a cell horizontally)
+  * Eg *A$1* = freeze a row's reference (when copy-pasting a cell vertically)
   * `F4` (while in Edit mode) = cycle through column/row dollar freezing combinations in current formula
 * `F2` = switch to Edit mode (alternatively, click Formula bar)
 * `F5` = Go To (see `Ctrl + G`)
@@ -85,7 +88,7 @@ Note: shortcuts including numbers require holding `Shift` on EU keyboard as num 
 * `Alt + Down` = display dropdown showing all previous string values in same column (ie quick enum-like value selection)
 * `Alt + Enter` (in Edit mode) = add newline inside a cell
 * `Alt + F1` = generate a bar chart using the selected data
-* `Alt + F8` = Macro menu: _Run_, _Step into_, _Edit_, _Create_, _Delete_, _Options…_
+* `Alt + F8` = Macro menu: *Run*, *Step into*, *Edit*, *Create*, *Delete*, *Options…*
 * `Alt + F11` = open Microsoft Visual Basic for Applications (VBA) IDE
 * `Ctrl + +` or `Ctrl + -` = insert or remove a row/column (select an existing row/column beforehand to skip dialog, also insert after cut/copying to clone/move)
 * `Ctrl + '` or `Ctrl + "` or `Ctrl + D` = clone down above cell value
@@ -98,12 +101,12 @@ Note: shortcuts including numbers require holding `Shift` on EU keyboard as num 
 * `Ctrl + 9` = hide current row(s)
 * `Ctrl + 0` = hide current column(s)
 * `Ctrl + E` = Flash Fill (ie fills data down a column based on detected pattern eg adjacent column substring)
-* `Ctrl + F` = Search (search in _Values_ to search displayed values, otherwise hidden by underlying formulas)
-* `Ctrl + G` = Go To (cell or range), _Special…_ allows quick selection of cells by blanks/formulas errors/etc
+* `Ctrl + F` = Search (search in *Values* to search displayed values, otherwise hidden by underlying formulas)
+* `Ctrl + G` = Go To (cell or range), *Special…* allows quick selection of cells by blanks/formulas errors/etc
 * `Ctrl + L` or `Ctrl + T` = create table (also in Home > Format as Table, works with a single cell selected)
   * All table references (Charts, formulas, pivot) are automatically updated as the table's data is changed
-  * Strip table style/formatting = _Table Design > Table Styles > (dropdown) > Clear_
-  * Remove table = _Table Design > Tools (group) > Convert to Range_ (alternatively Data > _Filter_)
+  * Strip table style/formatting = *Table Design > Table Styles > (dropdown) > Clear*
+  * Remove table = *Table Design > Tools (group) > Convert to Range* (alternatively Data > *Filter*)
 * `Ctrl + N` = create new book
 * `Ctrl + R` = copy value of left cell
 * `Ctrl + V, Ctrl, V` = copy values
@@ -113,7 +116,7 @@ Note: shortcuts including numbers require holding `Shift` on EU keyboard as num 
 * `Ctrl + Shift + V` = paste without formatting (works in many other Windows applications)
 * `Ctrl + Space` = select whole column
 * `Shift + Space` = select whole row
-* `Shift + Alt + Left/Right` (or _Data > Outline > Group_) = Group/Ungroup
+* `Shift + Alt + Left/Right` (or *Data > Outline > Group*) = Group/Ungroup
 * `Shift + F9` = recalculates active sheet
 * `Shift + F11` = insert new sheet
 * `Right-Click` (on selected Column/Row) > Hide/Unhide
@@ -125,9 +128,9 @@ Note: shortcuts including numbers require holding `Shift` on EU keyboard as num 
 
 * `COUNTA(range)` = counts non-empty cells
 * `COUNTIF(range, pattern)` = counts only cells satisfying pattern (with wildcards)
-* `INDIRECT(text)` = returns a reference (eg _C2_) given by text expression (eg `=INDIRECT("C" & ROW())`)
+* `INDIRECT(text)` = returns a reference (eg *C2*) given by text expression (eg `=INDIRECT("C" & ROW())`)
 * `ROW()` = current row
-* `SUMIF(range, criteria, [sum_range])` = adds only cells satisfying criteria (ie a string eg _">100_, with wildcards), from itself or another range
+* `SUMIF(range, criteria, [sum_range])` = adds only cells satisfying criteria (ie a string eg *">100*, with wildcards), from itself or another range
 * `SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2])` = adds cells based on multiple criteria of other columns (eg filter by rows & columns)
 * `UNIQUE(range)` = distinct values
 * **Curly Braces** = spilled array
@@ -135,12 +138,12 @@ Note: shortcuts including numbers require holding `Shift` on EU keyboard as num 
   * `{a,b,c}` = will expand into horizontal array spilling right
   * Eg `=DATE(2025,{1;4;7;10})` will produce 4 quarterly cells
 * **Range**
-  * `{Cell}#` = indicates (growing) range of spilled array (eg `B2#` if _BE_ is first cell of spilled array)
+  * `{Cell}#` = indicates (growing) range of spilled array (eg `B2#` if *BE* is first cell of spilled array)
 * **Square Brackets**
   * `Table[Column]` = table column range reference (or just clicking table column header)
   * `Table[@Column]` = table cell on same row reference (or within table itself just `[@Column]`)
 * **Wildcards** = `*` (many characters), ´?´ (one character), `??` (two characters), etc
-  * `~` = escape character for wildcards (eg `*~?*` for a literal _?_ surrounded by stuff), including itself
+  * `~` = escape character for wildcards (eg `*~?*` for a literal *?* surrounded by stuff), including itself
 
 ## Extensions
 

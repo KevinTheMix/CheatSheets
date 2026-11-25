@@ -59,15 +59,6 @@
   * **PaaS** (Platform as a Service) = OS + middleware (auth, logging, transactions) + development tools (eg DB, .NET, Java, IIS, Docker) => provides functional machine with OS & runtimes
   * **SaaS** (Software as a Service) = data & applications (ie you manage nothing but buy/subscribe off-the-shelf web app eg Outlook, One Drive)
 
-### Delivery & Deployment
-
-* **Feature Flags** = individual switches that control activation of newly added functionalities so they can be gradually rolled out/toggled (always off first in production) until cleaned up when ready, piloted remotely (eg Firebase Remote Config)
-
-* **AppVeyor** = desktop CI/CD service used to build/test projects hosted on GitHub & co (GitLab, BitBucket)
-* **Fastlane** = open source CLI automation toolkit for mobile app tasks (screenshots, beta, app stores, code signing), part of CI/CD pipeline (acquired by Google)
-* **GitLab** = web-based DevOps for Git (wiki, issue tracking, CI)
-* **Vercel** = cloud infrastruture, build & deploy (CI/CD), generates URL on git push
-
 ## Tools
 
 * Amazon
@@ -82,8 +73,6 @@
     * Hadoop Common = shared libraries & utilities used other Hadoop modules
     * MapReduce = processes large datasets in parallel across multiple nodes
     * Yet Another Resource Negotiator (YARN) = manages cluster resources & job scheduling
-  * **HBase** = open-source non-relational distributed DB (modeled after Google's Bigtable)
-  * **Hive** = data warehouse software project built on top of Hadoop for providing data query & analysis
   * **Kafka** = open-source distributed event store & realtime stream-processing platform, ie a durable high-throughput log-based system for publishing & subscribing to streams of records
     * It is well-suited for things like event-driven microservice communication, real-time data pipelines, log aggregation, and stream processing
   * **Mesos** = open-source project to manage computer clusters (developed at UC Berkeley)
@@ -110,6 +99,5 @@
 * **Slack** = online text/mediasharing/videocalls team communication platform (à la Discord/Teams, by Salesforce)
 * **Stripe** = online payment
 * **Supabase** = open-source Firebase alternative (Postrgres DB, Authentication, instan APIs, Edge Functions, Realtime subscriptions, Storage, Vector embeddings)
-* **Terraform** (*Hashicorp*) = infrastructure/cloud APIs as code (ie declarative configuration files)
 * **Twilio** = CPaaS (Communications Platform as a Service), APIs for 2FA, SMS, voice, video, authentication
 * **Webflow** = SF-based no-code website development & hosting SaaS

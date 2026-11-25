@@ -14,11 +14,6 @@
 * **Hydration** = making a server-rendered HTML page interactive by attaching client-side JavaScript behavior to it
 * **Microfrontend** = web development pattern in which a single app may be built from disparate builds, à la microservices for client-side SPAs written in JavaScript (eg Spotify)
 * **Progressive Web Application** (PWA) = app delivered via web, for browsers or as a mobile app with near-full native capabilities thanks to service workers (eg push notif, desktop icon, work offline, phone API access)
-* **REST** (Representational State Transfer) = architecture style for networked/web applications/APIs (stateless, client-server separation, uniform URL/JSON/HTTP methods, cacheable, layered eg transparent intermediate load balancer)
-  * Endpoint = action/operation on a specific resource (ie HTTP method + URL path)
-  * Method = create (POST), read (GET), update (PATCH/PUT for partial/full), delete (DELETE)
-  * Resource = conceptual entity identified by a URL (eg a user, list of users, a product, a shopping cart)
-* **Server-Sent Events** (SSE) = unidirectional (unlike WebSockets) server-to-client push technology (via HTTP connection, once it's initially established)
 * **Server-Side Rendering** (SSR) = generates fully rendered HTML pages (typically from a JS backend), then hydrates any interactive content afterwards to behave like a SPA (ie fast initial load, better SEO, no subsequent loads)
 * **Service Worker** = makes a (progressive) web app behave like a native app, provides local caching for offline(-first) use, acts as a proxy for requests & responses, background sync, push notifications
 * **Shadow DOM** = DOM encapsulation/nesting technique, isolates (without barbaric iframes) inner DOM as a standalone component (eg CSS is contained)
@@ -29,17 +24,16 @@
 * **Text Fragment** (`#:~:text=`) = (browser-specific) URL suffix to search & highlight a given string (if present) on web page
 * **URL Rewriting** = rewrite a URL (eg turn GET parameters into URL fragments)
 * **URL Slug** = human-readable last part of a URL address explaining its content as a non-technical ID
-* **WebDAV** = HTTP extension methods on resources (_COPY_, _LOCK_, _MOVE_)
+* **WebDAV** = HTTP extension methods on resources (*COPY*, *LOCK*, *MOVE*)
 * **Web Components** = features supporting a standard web component model, allowing encapsulation & interoperability of HTML elements (Custom Elements, Shadow DOM, HTML Templates)
-* **WebSocket** = standardized bidirectional communication protocol for two-way simultaneous channel over a single TCP connection
 * [Web Standard Project](https://www.webstandards.org) (WaSP) = was a web standardization (accessibility, uniformity) effort
   * **Acid3** = web test oage checking web browser's compliance with various web standards
 
 * [HTML-Kit](http://www.htmlkit.com) (build 292 = last free version)
-* _HTTrack_ = Web crawler/copier (also as no install)
-* _Jekyll_ = open-source static site generator (written in Ruby)
+* *HTTrack* = Web crawler/copier (also as no install)
+* *Jekyll* = open-source static site generator (written in Ruby)
 * [Opquast Web Quality Assurance Checklist](https://checklists.opquast.com/en/web-quality-assurance) = web page guidelines/rules
-* _Plausible_ = Google Analytics alternative
+* *Plausible* = Google Analytics alternative
 * **Selenium** = open-source tools & libraries for browser tasks automation (ie script/record/playback à la DOM AutoHotKey, eg for testing & debugging)
   * Uses a DSL (Selenese) to write tests for various languages (C#, Java, JS, Python)
 * [web.dev](https://web.dev) = guidance by Chrome team to build modern cross-browser web apps (eg accessibility, CSS, HTML, performance, privacy, PWA)
@@ -47,12 +41,12 @@
 
 ### PWA
 
-* _Bubblewrap_ = set of CLI tools & libraries to create an Android app launching a PWA (via a Trusted Web Activity)
-* _HNPWA_ (Hacker News Progressive Web App) = list of unofficial Hacker News client PWA in a variety of JavaScript-affine UI frameworks, to use as guide/examples
-* _Lightouse_ = open-source Chrome DevTools extension (or Node module) that audits/scores a web page/app quality (with metrics, diagnostics, accessibility)
+* *Bubblewrap* = set of CLI tools & libraries to create an Android app launching a PWA (via a Trusted Web Activity)
+* *HNPWA* (Hacker News Progressive Web App) = list of unofficial Hacker News client PWA in a variety of JavaScript-affine UI frameworks, to use as guide/examples
+* *Lightouse* = open-source Chrome DevTools extension (or Node module) that audits/scores a web page/app quality (with metrics, diagnostics, accessibility)
 * [pwa-asset-generator](https://github.com/elegantapp/pwa-asset-generator) = generates (fav)icons/images for all size & their HTML/manifest declaration snippets
-* **Trusted Web Activity** = way for an Android app to open a PWA (ie a PWA _is not_ the Android app, but gets launched by it)
-* _Workbox_ = Chrome's boilerplate Service Worker library
+* **Trusted Web Activity** = way for an Android app to open a PWA (ie a PWA *is not* the Android app, but gets launched by it)
+* *Workbox* = Chrome's boilerplate Service Worker library
 
 ### Storage
 

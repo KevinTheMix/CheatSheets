@@ -13,7 +13,7 @@ Observability/OTel feature that offers vendor-neutral Application Performance Mo
 * **Instrumentation** = process of adding code & using librarires to collect telemetry data (traces/metrics/logs) to make an application become observable, telling OT what to measure
 * **Kusto (Query Language)** (KQL) = query language used to explore Application Insigthts data (à la read-only SQL, optimized for logs/time-series/diagnostics)
 
-## API
+## KQL
 
 * `traces | where cloud_RoleName == "<app>"`
 * `traces | where cloud_RoleName contains "<app>"`

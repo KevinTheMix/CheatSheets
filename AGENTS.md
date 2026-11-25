@@ -27,7 +27,8 @@
 * Sheets are for quick scanning, not deep dives: favor terseness, drop anything a header/parent entry already says
 * Verified info only: check claims against official docs (or tool `--help`) & drop/flag anything unverified (eg no "untested" remarks)
 * One definition per concept, in the sheet where it belongs
-  * Link from other sheets only when it's a useful shortcut, preferably to a specific section (eg `[Link](<File.md#header>)`) rather than a whole file, since cross-links pad text and Ctrl+F is usually enough
+  * Avoid cross-links between sheets, since they pad text and Ctrl+F is usually enough
+    * Only link when an entry can't be understood without a term/info defined in another sheet, preferably to a specific section (eg `[Link](<File.md#header>)`) rather than a whole file
 * Files get their own italic entries (`* *<file>* = …`) listed before alphabetical bold entries, stating **mandatory**/**optional** & which tool produces/consumes them
 * Separate commands/options get separate entries (eg `--obfuscate` vs `--split-debug-info`), never combined
 * Use official spelling/casing of names (eg *ProGuard*)

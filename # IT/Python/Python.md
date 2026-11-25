@@ -151,10 +151,12 @@ Collection of modules & packages bundled with Python (ie no need to install).
 * **certifi** = mozilla-maintained ca bundle for ssl verification
 * **decorator** = (not to be confused with the Python construct using `@` itself) = helps write decorators while preserving function signatures & introspection informatoin
 * **flask** = lightweight Python web microframework
-* **flask-cors**
-* **flask_csv** = CSV export helper for flask routes
-* **flask-restx** = Flask extension for simply/quickly building REST APIs in a structured self-documenting way (automatically generates Swagger docs)
-  * `reqparse` (*deprecated*) = request argument parsing & validating (considered legacy, use marshmallow + apispec or model-based validation with @api.expect() for new projects)
+  * **flask-cors** = simplifies CORS support
+  * **flask-csv** = CSV export helper for flask routes
+  * **flask-restless** = generates RESTful JSON APIs from *SQLAlchemy*/*Flask-SQLAlchemy* models (last PyPI release 0.17.0 in 2015)
+    * **flask-restless-client** = not an extension, dynamic CRUD/RPC Python client for Flask/SQLAlchemy apps exposed over HTTP via *Flask-Restless* (works with *flask-restless-datamodel* on server side)
+  * **flask-restx** = simply/quickly builds REST APIs in a structured self-documenting way (automatically generates Swagger docs)
+    * `reqparse` (*deprecated*) = request argument parsing & validating (considered legacy, use marshmallow + apispec or model-based validation with @api.expect() for new projects)
 * **http.server** = basic HTTP server
 * **httpx** = modern HTTP client with sync & async APIs, HTTP/2 support (`requests`-like interface)
 * **jinja2** (used to render HTML served by Flask) = standalone template engine library that renders text (eg HTML/config files/YAML/emails) from templates (with variables/conditionals/loops)
@@ -188,7 +190,7 @@ Collection of modules & packages bundled with Python (ie no need to install).
   * `df.loc[mask]` = filters rows (same as `df[mask]`)
   * `df.loc[mask, column]` = filters rows & selects columns (returns a column if single column provided, or a DataFrame if column is a list)
   * `df.reset_index(drop=True)`
-  * `df.to_<format>` = export dataframe to given format (eg csv, excel, feather, html, json, parquet (columnar storage file format), etc)
+  * `df.to_<format>` = export dataframe to given format (eg CSV, Excel, Feather, HTML, JSON, Parquet, etc)
 * **plotly** = open-source interactive data visualization
 * **psycopg** = PostgreSQL adapter for Python
 * **pydantic** = data validation, parsing & setting management using Python type hints, heavily used with FastAPI for validating requests/response data
