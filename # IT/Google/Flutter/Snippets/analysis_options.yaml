@@ -1,0 +1,4 @@
+# Snippets are samples, not compilable code
+analyzer:
+  exclude:
+    - "**"

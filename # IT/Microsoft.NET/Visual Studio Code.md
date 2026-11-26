@@ -18,30 +18,32 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 
 ### Menus & Mouse
 
-* _File > Auto Save_ = Autosave
-* _File > Preferences_
-  * _Keyboard Shortcuts_ (`Ctrl + K, Ctrl + S`)
-    * _Transform to Uppercase/Lowercase_ = [set lower/uppercase keys](https://stackoverflow.com/a/41688564/3559724)
-  * _Settings_ (`Ctrl + ,`)
-    * _Text Editor_
-      * _Insert Spaces_ = insert spaces on `Tab` (see [indentation settings](https://stackoverflow.com/a/29972553))
-      * _Bracket Pairs_ = set parentheses matching coloured line guides (formerly an extension, now built-in)
-      * _Sticky Scroll: Enabled_ = keep current scope (eg class, namespace) breadcrumb at top
-    * _Security_
-      * _Allowed UNC Hosts_ = add _wsl.localhost_ (allows opening WSL Ubuntu files from Windows)
-    * _Workbench_
-      * _List: Open Mode_ = display file by single/double clicking Explorer files
-      * _Editor: Enable Preview_ = tab preview in italics
+* *File > Auto Save* = Autosave
+* *File > Preferences*
+  * *Keyboard Shortcuts* (`Ctrl + K, Ctrl + S`)
+    * *Transform to Uppercase/Lowercase* = [set lower/uppercase keys](https://stackoverflow.com/a/41688564/3559724)
+  * *Settings* (`Ctrl + ,`)
+    * *Text Editor*
+      * *Insert Spaces* = insert spaces on `Tab` (see [indentation settings](https://stackoverflow.com/a/29972553))
+      * *Bracket Pairs* = set parentheses matching coloured line guides (formerly an extension, now built-in)
+      * *Sticky Scroll: Enabled* = keep current scope (eg class, namespace) breadcrumb at top
+    * *Security*
+      * *Allowed UNC Hosts* = add *wsl.localhost* (allows opening WSL Ubuntu files from Windows)
+    * *Workbench*
+      * *List: Open Mode* = display file by single/double clicking Explorer files
+      * *Editor: Enable Preview* = tab preview in italics
 
 #### Settings Files
 
-* _%APPDATA%\Code\User\settings.json_ = user/global-level/scoped settings
-* _.vscode_ = workspace-level/scoped settings
-  * _launch.json_ = automatically spawn a browser when running a web app
-  * _settings.json_ = workspace-scoped settings
+* *%APPDATA%\Code\User\settings.json* = user/global-level/scoped settings
+* *name.code-workspace* = **optional** multi-root workspace file (JSON), lists `folders` & shared `settings`/`extensions`/`launch`/`tasks`
+  * *File > Save Workspace As…* = create it, *File > Open Workspace from File…* = open it
+* *.vscode* = workspace-level/scoped settings
+  * *launch.json* = automatically spawn a browser when running a web app
+  * *settings.json* = workspace-scoped settings
 * [Setting by Filetype](https://code.visualstudio.com/docs/getstarted/settings#_language-specific-editor-settings)
   * Eg `"[dart]": { "editor.codeActionsOnSave": { "source.fixAll": "explicit" }, }`= automatically format code on save (eg adds missing `const`)
-  * Eg `"[plaintext]": { "editor.insertSpaces": false }` = _.txt_ files are referenced as _plaintext_ filetype
+  * Eg `"[plaintext]": { "editor.insertSpaces": false }` = *.txt* files are referenced as *plaintext* filetype
 * `"explorer.fileNesting.enabled": true` = enables file nesting (collapses files under a parent file)
 * `"explorer.fileNesting.expand": false` = controls whether nested files are expanded/collapsed by default under their parent file
 * `"explorer.fileNesting.patterns": { "parent.file": ".child.a, .child.b, .child.c" },`
@@ -49,7 +51,7 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 
 ### [Keyboards shortcuts](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf)
 
-* `Alt + <#>` = go to Tab _#_
+* `Alt + <#>` = go to Tab *#*
 * `Alt + Left/Right` = go back/forward
 * `Alt + Click` or `Alt + Double-Click` or `Alt + Drag` = add cursors at clicked/selected locations
 * `Alt + Page Up/Down` = scroll up/down to previous/next screen (without moving cursor)
@@ -59,14 +61,14 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 * `Alt + Mouse scroll` = scroll faster
 * `Ctrl + ^` = insert tab at beginning of current cursor/selection
 * `Ctrl + :` (aka `Ctrl + /`) = toggle comments
-* `Ctrl + ,` = Settings (also via gear icon at the bottom-left or via _File > Preferences > Settings_)
+* `Ctrl + ,` = Settings (also via gear icon at the bottom-left or via *File > Preferences > Settings*)
 * `Ctrl + ù` = toggle Terminal
 * `Ctrl + µ` = duplicate tab
 * `Ctrl + B` = toggle side-bar
 * `Ctrl + D`\* = select word at current cursor position (\* then add next matching selection to multi-selection)
 * `Ctrl + J` = toggle Panel area (Terminal & co)
 * `Ctrl + K, Ctrl + 0` = fold all regions
-* `Ctrl + K, Ctrl + <1-7>` = fold all regions at nesting level _#_ (eg `2` collapses methods but keeps classes open)
+* `Ctrl + K, Ctrl + <1-7>` = fold all regions at nesting level *#* (eg `2` collapses methods but keeps classes open)
 * `Ctrl + K, Ctrl + J` = unfold all regions
 * `Ctrl + K, Ctrl + L` = toggle fold at cursor
 * `Ctrl + K, Ctrl + O` = open Folder
@@ -77,7 +79,7 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 * `Ctrl + K, V` = preview Markdown Side-by-side
 * `Ctrl + K, Z` = zen Mode
 * `Ctrl + L` = select current paragraph & move next
-* `Ctrl + M` = toggle _Tab Moves Focus_
+* `Ctrl + M` = toggle *Tab Moves Focus*
 * `Ctrl + O` = Open File
 * `Ctrl + P` = search files by name
   * Type `:` to go to line in current file
@@ -100,15 +102,16 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 * `Ctrl + Shift + L` = multi-select all identical selections
 * `Ctrl + Shift + T` = tasklist
 * `Ctrl + Shift + V` = toggle Markdown preview
+* `Ctrl + Shift + Y` = toggle Debug Console
 * `Ctrl + Shift + ù` = new Terminal
-* `Ctrl + Shift + P` or `F1` or _View > Command Palette_ = Command Palette
+* `Ctrl + Shift + P` or `F1` or *View > Command Palette* = Command Palette
   * `Format Document`
   * `Developer: Reload Window` = refresh UI (for when displayed information gets stale)
   * `View: Toggle Minimap`
   * `Terminal: Create New Terminal`
 * `Ctrl + Shift + Space` = preview method full definition
 * `Ctrl + Space` = auto-complete suggestions
-* `View > Show Minimap` or _Command Palette_ > `View: Toggle Minimap` = Toggle Minimap
+* `View > Show Minimap` or *Command Palette* > `View: Toggle Minimap` = Toggle Minimap
 * `View > Toggle Word Wrap` or `Alt + Z` = Toggle Word Wrap
 
 #### Terminal
@@ -119,7 +122,7 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 
 ### Mouse
 
-* `Right-click Explorer folder` > _Open in Integrated Terminal_ = open terminal at given folder path
+* `Right-click Explorer folder` > *Open in Integrated Terminal* = open terminal at given folder path
 * `Drag & Drop File or Tab` > `Shift` = paste source (relative) file path
 * `Drag & Drop middle button` = multi-line text block selection
 
@@ -138,11 +141,11 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 * **carbon-now-sh** = copies code snippets for public/sharing
 * **Dev Containers** = open a folder inside a Docker container
 * **Error Lens** = display errors messages inline right next to faulty statement
-* **ESLint** (_Microsoft_) = find/fix issues in JS (and TS with `@typescript-eslint` in _.eslintrc.*_) code
+* **ESLint** (*Microsoft*) = find/fix issues in JS (and TS with `@typescript-eslint` in *.eslintrc.**) code
 * **GitLens — Git supercharged** = improve VS Code git functionalities
 * **Image preview** = shows (tiny) image preview in gutter (aka code breakpoints area)
 * [markdownlint](https://github.com/DavidAnson/vscode-markdownlint#configure)
-  * `Ctrl + ,` > _markdownlint config_ > `"markdownlint.config": { "no-duplicate-heading":false }` (note that `markdownlint.ignore` section is for (wildcard) ignoring files instead)
+  * `Ctrl + ,` > *markdownlint config* > `"markdownlint.config": { "no-duplicate-heading":false }` (note that `markdownlint.ignore` section is for (wildcard) ignoring files instead)
 * **Material Icon Theme** = file icons
 * **PowerShell**
 * **Prettify JSON** (F1 > Prettify)
@@ -157,11 +160,11 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 
 ### Coding Assistants
 
-* **Awesome Coding Assistants** (_Engie's Jerome Lacube_) = inspired by Awesome Copilot
+* **Awesome Coding Assistants** (*Engie's Jerome Lacube*) = inspired by Awesome Copilot
 * **ChatGPT - Genie AI** = unofficial ChatGPT non-agentic coding assistant
 * **Claude Code for VS Code** = official Claude Code **agentic** coding assistant
 * **Codex – OpenAI’s coding agent** = official ChatGPT **agentic** coding assistant
-* **Gemini Code Assist** = official Gemini **agentic** (via _Agent Mode_) coding assistant
+* **Gemini Code Assist** = official Gemini **agentic** (via *Agent Mode*) coding assistant
 * **GitHub Copilot** = official GitHub Copilot **agentic** coding assistant (via 3rd-party LLMs)
 
 ## Forks

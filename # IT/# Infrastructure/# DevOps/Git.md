@@ -114,19 +114,21 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
 * `git <command> --help` = opens local HTML manual page (or `man git-<command>` on Unix)
 * `git svn clone <URL>` = clone SVN repository
 
-### Configuration
+### Configuration (`git config`)
 
-* `git config --<scope>` = where *scope* is `--system` (Global), `--global` (User), `--local` or *nothing* (Local)
-* `git config --<scope> --edit` = open target config file in default editor (itself defined at User scope under *core.editor* parameter)
-* `git config --<scope> --l(ist)` = list the aggregated config parameters at a given scope
-* `git config --<scope> <section>.<parameter> <value>` = directly set given parameter
-  * Eg `git config --system credential.helper = manager(-core)` = remove this line to [avoid opening Credential Manager](https://stackoverflow.com/a/37185202/3559724)
-  * Eg `git config --global core.askpass =` (as-is) = disables the OpenSSH credentials popup
-  * Eg `git config --global core.safecrlf warn` = makes files with mixed Linux/Windows line endings non-blocking
-  * Eg `git config --global http.sslVerify false` = (ideally temporarily) disable SSL certificates
-  * Eg `git config --global user.email "a@b.c"` = set user email
-  * Eg `git config --global user.name "Koko"` = set user name
-  * Eg `git config --global alias.hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short`
+* `--edit` = open target config file in default editor (itself defined at User scope under *core.editor* parameter)
+* `--l(ist)` = list aggregated config parameters
+* `--<scope>` = *system*/*global*/*local* for global/user/repo-wide (default) scope
+* `<section>.<parameter> <value>` = directly set given parameter
+  * Eg `credential.helper = manager(-core)` = remove this line to [avoid opening Credential Manager](https://stackoverflow.com/a/37185202/3559724)
+  * Eg `alias.hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short`
+  * Eg `core.askpass =` (as-is) = disables the OpenSSH credentials popup
+  * Eg `core.safecrlf warn` = makes files with mixed Linux/Windows line endings non-blocking
+  * Eg `http.sslVerify false` = (ideally temporarily) disable SSL certificates
+  * Eg `pull.rebase true` = makes `--rebase` default during `git pull`
+  * Eg `rebase.autoStash true` = makes `--autostash` default during `git pull`
+  * Eg `user.email "a@b.c"` = set user email
+  * Eg `user.name "Koko"` = set user name
 
 ### Info/Logging
 

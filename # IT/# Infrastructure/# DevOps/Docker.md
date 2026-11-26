@@ -7,12 +7,12 @@ Unlike a virtual machine that virtualizes hardware (to install a real guest OS),
 Docker originated as a Linux technology, whose kernel is highly stable & backward compatible (stable syscall ABI), leading to very portable containers.
 Docker uses resource isolation features of Linux kernel such as cgroups (ie what resources a process can use) & kernel namespaces (ie what a process can see), and a union-capable file system such as OverlayFS and others to allow independent containers to run within a single Linux instance
 macOS and Windows use a Linux VM under Docker Desktop.
-On Windows, container types are either cross-platform portable Linux (a Linux VM via _WSL 2_) or more niche Windows(Server)-only (eg _nanoserver_/_windowsservercore_ that have low compatibility even between Windows 10/11).
+On Windows, container types are either cross-platform portable Linux (a Linux VM via *WSL 2*) or more niche Windows(Server)-only (eg *nanoserver*/*windowsservercore* that have low compatibility even between Windows 10/11).
 
 ## Quick Tips
 
-* In VS 2022+, right-click on solution then _Add > Orchestrator Support…_ to add a Dockerfile & _compose.yml_ file to a project
-* Use `wsl --shutdown` to kill RAM-hungry _Vmmmwsl_ process (first stop Docker Desktop in system tray)
+* In VS 2022+, right-click on solution then *Add > Orchestrator Support…* to add a Dockerfile & *compose.yml* file to a project
+* Use `wsl --shutdown` to kill RAM-hungry *Vmmmwsl* process (first stop Docker Desktop in system tray)
 * Docker itself downloads base images, but not indirect dependencies (that is done via commands within Dockerfile eg `npm install`)
 * Containers share host kernel, so they require a compatible OS (note that [all Linux distros share same Linux kernel](https://askubuntu.com/a/172932))
 * Windows containers are niche & used primarily for legacy .NET Framework apps that must run on Windows (can't be used by Mac/Linux, can't be part of same Docker compose as Linux containers)
@@ -21,6 +21,10 @@ On Windows, container types are either cross-platform portable Linux (a Linux VM
 * [Get started](https://docs.docker.com/get-started)
   * [What is Docker?](https://docs.docker.com/get-started/docker-overview)
 * [TechWorld with Nana: Docker Crash Course for Absolute Beginners [NEW]](https://www.youtube.com/watch?v=pg19Z8LL06w)
+
+### TODO
+
+* [Build and push your first image](https://docs.docker.com/get-started/introduction/build-and-push-first-image)
 
 ## [Glossary](https://docs.docker.com/reference/glossary)
 
@@ -43,10 +47,10 @@ On Windows, container types are either cross-platform portable Linux (a Linux VM
   * Images are either pre-built (and will pull missing images), or build them on the spot (ie either runs full Dockerfile, or references one of its images)
   * Where referencing an entire Docker file (ie `build: context: . (dockerfile: Dockerfile)` with optional explicit Dockerfile name), uses its last stage as target
   * That compose YAML file is included in solution repo, so any dev can clone it then spin `docker compose up -d` at beginning of day and have all required dependencies running while they test their local code (via `F5`)
-  * _docker-compose.yml_ should contain all base environment-agnostic configuration (eg which services with images & `depends_on` relationships)
-  * _docker-compose.override.yml_ (usually for development) or similar file for production/staging/testing should contain environment-specific configuration, merged with base file content when launching `docker compose up`
+  * *docker-compose.yml* should contain all base environment-agnostic configuration (eg which services with images & `depends_on` relationships)
+  * *docker-compose.override.yml* (usually for development) or similar file for production/staging/testing should contain environment-specific configuration, merged with base file content when launching `docker compose up`
 * **Container** = runnable (running or stopped) stateless (ie volatile although a persistent disk can be mounted) instance of an image, isolated from one another but share host OS kernel
-  * Containers are not a _copy_ of their parent image and its storage; rather they access that read-only storage where it sits in a virtualized fashion (thinking it is its own) while also having a separate writable storage area
+  * Containers are not a *copy* of their parent image and its storage; rather they access that read-only storage where it sits in a virtualized fashion (thinking it is its own) while also having a separate writable storage area
   * Containers allocate resources (CPU, RAM) dynamically, take a few MBs, take seconds to start, reuse/share host kernel (which does not have to be restarted each time)
   * VMs take GBs, minutes, fixed resources, run full-blown guest OS with resources access through a hypervisor, provide more resources than most apps need, but do provide better isolation & can run non-compatible OSes
 * **Docker CE** = Community Edition (as opposed to EE)
@@ -54,17 +58,17 @@ On Windows, container types are either cross-platform portable Linux (a Linux VM
 * **Docker Daemon** = heavy lifting heart of Docker, a service inside of which containers are built/run/distributed
 * **Docker Desktop** = development tool for Windows/macOS/Linux for building/running/testing containers locally (includes Docker Engine/CLI/Compose & a Kubernetes cluster), replaces Docker Toolbox (based on Oracle VirtualBox)
 * **Docker Engine** = Docker Daemon (`dockerd`) + REST API + Docker CLI client
-* **Docker Host** = machine/VM that runs Docker (reachable from containers previously via virtual IP _10.0.75.1_ and now via hostname _host.docker.internal_ since WSL2)
+* **Docker Host** = machine/VM that runs Docker (reachable from containers previously via virtual IP *10.0.75.1* and now via hostname *host.docker.internal* since WSL2)
 * **Docker Hub** = public registry/repository/marketplace of existing images (à la .NET nuget.org) where Docker will look for images by default, also a private repository for custom images
 * **Docker Swarm** = built-in Docker orchestrator (similar to Kubernetes, not as widely used), turning multiple hosts into a single cluster, has built-in secret management
-* **Docker Toolbox** = legacy Windows/Mac solution for older systems that do not meet requirements (packs _Oracle VM VirtualBox_)
+* **Docker Toolbox** = legacy Windows/Mac solution for older systems that do not meet requirements (packs *Oracle VM VirtualBox*)
 * **Docker Trusted Registry** (DTR) = official Docker registry service to be installed on-premises (for enterprises, included in Docker Datacenter product)
 * **Dockerfile** = step-by-step text recipe/blueprint/script to **build** (build time only, not used when a container is run) a single final image, usually referencing a base image as its first statement
   * Each local source code project that needs to run as its own container (ie not class libraries) gets its own Dockerfile
   * **Multi-Stage Build** = a dockerfile that has multiple `FROM` statements (ie stages) that can use a different base
     * Any one stage can be built as resulting image, and each build produce a single image where only its dependency chain is built (ie those explicitly referenced in `FROM` or `COPY --from=` transitively)
     * Eg a typical scenario involves using a larger SDK image for compiling some code into resulting artifacts, and copying them to a lighter runtime-only final production image
-    * Eg [Multi-stage builds](https://docs.docker.com/build/building/multi-stage) = provides Go source code inline & compile it, then execute that compiled result in a _scratch_ base image
+    * Eg [Multi-stage builds](https://docs.docker.com/build/building/multi-stage) = provides Go source code inline & compile it, then execute that compiled result in a *scratch* base image
 * **Image** = platform-agnostic **read-only** versionable taggable template used to create containers, typically including a base OS & software packaged together using a Dockerfile, can be pushed/pulled to/from a registry
   * An image is a static representation of an app or service along with its configuration & dependencies (runtime, services, DBs, libraries) and act as a standard unit of deployment
   * Images are stored as layered filesystem snapshots (shareable between images) + metadata (ie environment variables, entrypoint, command, ports), and only necessitate storage for successive deltas from base image
@@ -76,18 +80,22 @@ On Windows, container types are either cross-platform portable Linux (a Linux VM
 * **Repository** = named collection of images related to a particular application/microservice/project (eg include Linux/Windows variants under same repo name) in order to store/manage/share them publicliy or privately
 * **Storage Driver** = manages images & containers layers storage, and metadata
 * **Tag** = custom label used to identify specific platform (OS) and version (eg .NET version) of an image (eg when several of those are available, à la Git tags)
-  * _latest_ = special tag that is used as default when none is explicitly specified
+  * *latest* = special tag that is used as default when none is explicitly specified
 * **Tmpfs Mounts** = in-host-memory temporary storage (never written to filesystem, meant for fast non-persistent data)
 * **Volumes** = preferered mechanism for persisting data: a mapped area of host filesystem where containers can write/persist information, abstracts away filesystem paths & host details, can be shared between containers
 * **Windows Nano Server** = container-optimized minimal Windows user-mode subset for modern applications (eg uses Kestrel self-hosted web server) while excluding legacy components (no GUI/windows, no explorer shell)
 * **Windows Server** = full Windows Server OS with complete Windows APIs, GUI, mangement tools & services, typically used for VMs or bare metal
 * **Windows Server Core** = reduced Windows Server OS without GUI shell, with most Windows APIs & services (eg **IIS**) for compatibility with traditional server workloads
-  * Required only to run older legacy .NET versions, Windows-specific APIs, COM interop (use Nano Server _aspnet:8.0-nanoserver-ltsc2022_ instead, or better yet .NET on Linux _aspnet:8.0_)
+  * Required only to run older legacy .NET versions, Windows-specific APIs, COM interop (use Nano Server *aspnet:8.0-nanoserver-ltsc2022* instead, or better yet .NET on Linux *aspnet:8.0*)
 * **Writable Container Layer** = thin ephemeral runtime-only writable layer on top of read-only image layers (using copy-on-write when writing to existing files from image)
 
-* _Cloud Native Computing Foundation_ (CNCF) = organization that hosts/governs many major cloud-native open-source projects (containerd, Envoy, Harbor, Helm, Kubernetes, Prometheus)
-* _containerd_ = container runtime component donated by Docker to CNCF, that manages containers lifecycle on a machine (pulls images, stores locally, manage execution)
-* _Harbor_ (VMware) = open-source private Docker image registry (instead of Docker Hub), with RBAC, vulnerability scanning, replication, LDAP/AD, through a Web UI
+### Tools
+
+* **Cloud Native Computing Foundation** (CNCF) = organization that hosts/governs many major cloud-native open-source projects (containerd, Envoy, Harbor, Helm, Kubernetes, Prometheus)
+* **containerd** = container runtime component donated by Docker to CNCF, that manages containers lifecycle on a machine (pulls images, stores locally, manage execution)
+* **Harbor** (VMware) = open-source private Docker image registry (instead of Docker Hub), with RBAC, vulnerability scanning, replication, LDAP/AD, through a Web UI
+* **Portainer** = a web UI for Docker
+* **Vagrant** (by *Hashicorp*) = (à la Docker)
 
 ### (Docker Hub) Images
 
@@ -110,37 +118,54 @@ On Windows, container types are either cross-platform portable Linux (a Linux VM
 
 * `docker compose`
   * `down (-v)` = stop everything (also delete volumes ie wiping DB data for a fresh start)
+  * `logs (-f) (<service>)` = view logs of services (`-f` to follow)
+  * `ps` = list containers of compose project
   * `run (<options>) <container> (<command>)` = run a one-off command on a service container, or run single container itself (using present docker compose file configuration)
-  * `up` = start multi-container environement defined in _docker-compose.yml_
+  * `up` = start multi-container environement defined in *docker-compose.yml*
   * `-d(etach)` = runs in background (until taken down manually)
   * `-f(ile) <file>` = specify one or more compose (base or override) file explicitely (one `-f <file>` argument for each file, where order matters as latter ones overrides former ones)
 * `docker info` = display setup information (where images reside, etc)
+* `docker login (<server>)` = authenticate to a registry (*Docker Hub* by default)
+* `docker logout (<server>)` = log out from a registry
 * `docker logs <container_id|container_name>` = view logs of a container (especially useful for backgrounded ones since they are not displayed in terminal)
+  * `-f` = follow log output
+* `docker network <command>` = manage networks (`create`, `inspect`, `ls`, `rm`)
 * `docker push <username>/<image>` = push to registry
 * `docker system prune` = deletes all resources — images, containers, volumes, and networks — that are dangling (not associated with a container)
   * `-a` = remove any stopped containers & all unused images (not just dangling images)
+* `docker volume <command>` = manage volumes (`create`, `inspect`, `ls`, `rm`)
 
 #### Images
 
-* `docker build (<options>) <dockerfile_folder>` = builds an image from a Dockerfile where specified folder (`.` for current) is used as _build context_ (ie will serve as relative path for instructions in Dockerfile)
-  * `-f <dockerfile_name>dockerfile_path}` = explicit Dockerfile name (instead of default _Dockerfile_) or path
+* `docker build (<options>) <dockerfile_folder>` = builds an image from a Dockerfile where specified folder (`.` for current) is used as *build context* (ie will serve as relative path for instructions in Dockerfile)
+  * `-f <dockerfile_name>dockerfile_path}` = explicit Dockerfile name (instead of default *Dockerfile*) or path
   * `-t(ag) <image>:tag)}`
+* `docker buildx build` = build with extended features (eg multi-platform images via `--platform`)
 * `docker image <command>` = manage images (`build`, `history`, `import`, `inspect`, `load`, `ls`, `prune`, `pull`, `push`, `rm` remove one or more, `save`, `tag` create a tag)
 * `docker images` = lists existing local images (as seen in Docker Desktop)
   * `-a(ll)` = show all images (including intermediary images)
-* `docker load` = import from a _.tar_ file
-* `docker pull <image(:tag)>` = download image from registry (_latest_ tag by default), implied when running a image not present locally
+* `docker image prune` = remove dangling images (`-a` for all unused)
+* `docker load` = import from a *.tar* file
+* `docker pull <image(:tag)>` = download image from registry (*latest* tag by default), implied when running a image not present locally
 * `docker rmi <image>` = deletes an image
-* `docker save` = export an image to a _.tar_ file
+* `docker save` = export an image to a *.tar* file
 
 #### Containers
 
 Existing containers can be specified by either id or name.
 
+* `docker commit <container> <image>` = create an image from a container's changes
+* `docker container prune` = remove all stopped containers
+* `docker cp <container>:<path> <dest>` = copy files/folders between container & host (either direction)
+* `docker diff <container>` = show filesystem changes made in a container
 * `docker exec <command>` = runs command inside already running container
+  * `-it <container> sh` = interactive shell (or `bash` if available)
 * `docker inspect <container>` = shows full configuration & state of a container (or image/network/volume/etc) in JSON format
   * `--format {{<specific_field>}}`  
+* `docker kill <container>` = send SIGKILL (or `-s <signal>`) to a running container
 * `docker ps` = lists running containers (`-a` includes stopped containers)
+* `docker rename <container> <new_name>` = rename a container
+* `docker restart <container>` = stop & start a container
 * `docker rm <container>` = deletes a container
 * `docker run <image(:tag)> (<command>)` = creates a container based on a (local or remote eg Docker Hub) image, creating a new container from image each time
   * `-d(etach)` = run in background (not in CLI, so no direct interaction with container)
@@ -153,6 +178,7 @@ Existing containers can be specified by either id or name.
   * `--name <container name>` = provide an explicit name for container in place of defaultly generated one (eg to use in `docker start/stop` commands)
   * Runtime parameters can be provided, so a same image can actually generate different containers
 * `docker start <container>` = start an existing (stopped) container (`-attach` to connect to container output to see results)
+* `docker stats (<container>)` = live CPU/memory/network usage of containers
 * `docker stop <container>` = stop one (or more) running container(s)
 * `docker top <container>` = shows running processes inside a container
 
@@ -167,12 +193,12 @@ Existing containers can be specified by either id or name.
   * With `ENTRYPOINT`, it only provides its default arguments (eg `ENTRYPOINT ["ping"]` + `CMD ["localhost"]` runs `ping localhost`, `docker run <image> example.com` runs `ping example.com`)
   * Without `ENTRYPOINT`, it's the entire (default) command (eg `CMD ["python", "-m", "asset_repr.sheeze_scheduler"]`)
 * `COPY (--from=<stage_index|stage_name>) <source(s)> <target>` = embeds some files/folders from a previous stage or a host local directory (relative to build context, eg source code) into a this new image layer's filesystem
-  * Ignores files/folders mentioned in _.dockerignore_ file
+  * Ignores files/folders mentioned in *.dockerignore* file
 * `ENTRYPOINT ["<command>"(, "<arg1>", "<arg2>")]` = defines fixed executable always run when container is started
   * `docker run <image> <args>` appends args to it (replaced only with `docker run --entrypoint`), unlike `CMD`
 * `ENV <variable> <value>` = define an environment variable (note: for stable across all configurations/defaults, eg **not** env-specific secrets, can be overriden by K8s later)
-* `EXPOSE <port>` = documents which ports this container listens to (purely informational, use `docker run -p` to actually map a port between container & host, or equivalent docker compose file's _ports_ section)
-* `FROM <base_image> (AS <multi_stage_alias>)` = first statement in the Dockerfile; indicate the a base image from the repository (which is _Docker Hub_ by default)
+* `EXPOSE <port>` = documents which ports this container listens to (purely informational, use `docker run -p` to actually map a port between container & host, or equivalent docker compose file's *ports* section)
+* `FROM <base_image> (AS <multi_stage_alias>)` = first statement in the Dockerfile; indicate the a base image from the repository (which is *Docker Hub* by default)
 * `RUN <command>` = adds layer to initial parent image using commands provided by base image (eg `npm install` or `powershell -Command Add-WindowsFeature Web-Server`)
 * `SHELL cmd|powershell` = specify which shell/CLI to use when using `RUN` command
 * `WORKDIR <path>` = set working directory (for all following commands, à la `mkdir` & `cd`)
@@ -194,7 +220,7 @@ services:
     expose: # Publishes a port only to other containers in internal/virtual Docker network.
       - "<port>"
     extra_hosts: # Adds entries to container's /etc/hosts file, letting you map hostnames to IP addresses.
-      - "<hostname>:<ip>" # IP or special value _host-gateway_ resolving to host's internal IP (10.0.75.1 on older Docker version, or 172.17.0.1 on Linux (ie default bridge network gateway)).
+      - "<hostname>:<ip>" # IP or special value *host-gateway* resolving to host's internal IP (10.0.75.1 on older Docker version, or 172.17.0.1 on Linux (ie default bridge network gateway)).
       - "host.docker.internal:host-gateway" # Linux trick replicating Docker Desktop default behavior: maps built-in DNS name host.docker.internal (used by processes inside containers) to host machine's internal IP (ie localhost).
     image: <image>
     ports: # Maps container to (local)host ports to be reachable from outside (ie dev/debug direct access, in production go through API Gateways eg Ocelot).
@@ -204,13 +230,13 @@ services:
       - <path> # Create an anonymous volume linked to path inside container (persistent but use less predictable random hash as name, not very useful in practice)
   volumes: # Explicitly configure (named) volume options (eg custom driver/labels)
     <volume>:
-      driver: <driver> # Determines where/how data is stored (built-in _local_ by default, ie stores files on host machine's filesystem)
+      driver: <driver> # Determines where/how data is stored (built-in *local* by default, ie stores files on host machine's filesystem)
       labels: # Key-value metadata
         <key>: "<value>"
   networks: # Defines arbitrary names for segmenting network
 ```
 
-* Variable placeholders can be defined with a (shell expansion fallback) value that can be overridden by environment variables or have default values defined in a gitignored _.env_ file (in folder where compose command is run):
+* Variable placeholders can be defined with a (shell expansion fallback) value that can be overridden by environment variables or have default values defined in a gitignored *.env* file (in folder where compose command is run):
 
 ```yaml
 sqldata:
@@ -221,12 +247,3 @@ sqldata:
   ports:
     - "${SQL_PORT:-5434}:1433"
 ```
-
-## Exensions
-
-* **Portainer** = a web UI for Docker
-* **Vagrant** (by _Hashicorp_) = (à la Docker)
-
-## TODO
-
-* [Build and push your first image](https://docs.docker.com/get-started/introduction/build-and-push-first-image)

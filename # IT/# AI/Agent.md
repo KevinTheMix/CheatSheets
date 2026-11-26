@@ -87,4 +87,5 @@ Agent = LLM + persistent local memory/storage + tools to give it capabilities + 
     * *prd.json* = initial requirements broken down as stories (completed stories are marked as *passed*)
     * *progress.txt* = short-term memory, append-only (ie forward log) of what was done/changed/learned (gotchas, useful context)
   * [PRD Generator](https://github.com/snarktank/ralph/blob/main/skills/prd/SKILL.md) Skill
+* **Reverse Engineer Anything** (REA) = MCP server letting coding agents reverse engineer apps/games/websites (from behavior down to native binaries), set up via `npx rea-agents@latest setup`
 * *Whisper Flow* = AI-powered voice dictation
