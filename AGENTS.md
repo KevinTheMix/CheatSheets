@@ -15,6 +15,8 @@
 * Content is mostly bullet lists using `*`, nested with 2-space indentation
 * Format: `* **Element** (acronym) = definition`
   * Element in bold, acronym in parentheses right after it, then ` = `
+  * Acronyms are spelled out first (eg `* **Reverse Engineer Anything** (REA) = …`), expansion taken from source, never guessed
+  * Glossary/tool entries carry no URLs (only `## Quick Tips` entries may), guidelines/conventions/specs (eg Keep a Changelog) are Quick Tips, not Glossary entries
   * File names and UI items/product examples in italics (eg `*_helpers.tpl*` or `*Traefik*`, older underscore italics such as `_old_` should not be emulated)
   * CLI commands/options in backticks, with options nested under their command (eg `--debug` under `helm upgrade`)
   * Command placeholders use chevrons (eg `kubectl logs <pod>`), even if the file already uses curly braces elsewhere
@@ -34,9 +36,26 @@
 * Use official spelling/casing of names (eg *ProGuard*)
   * After removing/renaming a section, fix links pointing to it
 
+## Placing entries
+
+* Find target sheet with `glob`/`grep`: search bare tool name, singular/plural variants & domain, not only full phrase, to avoid duplicates
+  * Entry already exists = skip & report it
+* Pick sheet by what the thing *is* (eg AI-based tool goes in an AI sheet, dev guideline in an architecture sheet), not by subject matter alone
+* Pick section
+  * Tool/product/project/concept = `## Glossary` (third-party tools may sit in a trailing `### Tools`-like block if sheet has one)
+  * Guideline/convention/useful resource = `## Quick Tips`, eg `* [Title](https://...) = ...`
+  * Create `## Quick Tips` before `## Glossary` if missing
+* Insert one terse entry matching neighbors, in alphabetical order
+  * Tangential/minor topics = one-liner summary only, no sub-bullets (inputs, options, defaults), sheets are quick references
+* No sheet fits = do not create one, ask user first (propose name & folder)
+* New subsection in an existing sheet only if no existing one fits, & report it
+* Ambiguous placement (several plausible sheets) = ask user, offering candidates
+* Re-check edited lines: newline kept between a bullet & next one, no semicolons, header followed by one blank line
+
 ## Markdown
 
 * Every header line is followed by one blank line before content
 * Do not use semicolons in Markdown
   * Use commas, parentheses, or list sub-items instead to separate clauses or additional details
 * Watch newlines when editing: `old_str`/`new_str` must keep the line break between a bullet & the next one (recurring mistake: a sub-bullet glued onto the next entry), then re-check the edited lines
+* The `edit` tool may rewrite `_italic_` as `*italic*` across a whole file, so check `git diff` for unrelated changes, and never `git checkout` a file to undo them (it discards the user's uncommitted edits), fix the lines instead

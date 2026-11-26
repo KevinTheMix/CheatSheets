@@ -8,6 +8,11 @@ Azure provides more than 100 services that enable you to do everything from runn
 * [Azure Portal (Preview)](https://preview.portal.azure.com) = sandbox
 * [Microsoft Learn: Azure Fundamentals](https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals) (AZ-900)
 
+### TODO
+
+* Deploy a web app to Azure App Service (episode 9 @ 18:00)
+* [Create an Azure resource](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/7-exercise-create-azure-resource)
+
 ## Glossary
 
 * **Azure Active Directory** = provides single sign-on, multifactor authentication, conditional access
@@ -51,11 +56,11 @@ Azure provides more than 100 services that enable you to do everything from runn
 * **Service** = category/offering that defines what kind of resources you can create and their capabilities (eg a DB, VM, web server/service)
 * **Service Lifecycle** = phases of a Microsoft service (**not** a user custom application)
   * **Development** = being built
-  * **Private Preview** = release to a narrower audience (MS employees, MvPs, regional directors), covered by an NDA (à la Apple _TestFlight_)
+  * **Private Preview** = release to a narrower audience (MS employees, MvPs, regional directors), covered by an NDA (à la Apple *TestFlight*)
   * **Public Preview** = beta version to let customers experiment & provide feedback, at discounted price, but no guaranteed SLA (ie 0% SLA) so designed for testing not production
   * **General Availability** (GA) = service is official, might still get improved with new features over time
 * **Tag** = simple key-value extra metadata information applied to resource/resource group/subscription scopes (but they are not inherited by default, except via Azure Policy), that can then be used eg for filtering
-  * Typically categorize by function (eg _environment=production_), policies used (eg _classification=restricted_), finance/accounting for billing a department (eg _department=finance_), collaboration (eg _spoc=koko_)
+  * Typically categorize by function (eg *environment=production*), policies used (eg *classification=restricted*), finance/accounting for billing a department (eg *department=finance*), collaboration (eg *spoc=koko*)
 * Interfaces = all ultimately communicate with same Azure API backend (ie **Azure Resource Manager** REST API)
   * **Azure CLI** = manage Azure through multi-platform (Python) more-Unix-like command terminal (`az login` to login, `az group list/create` to list/create resource groups, `az vm create` to create VMs)
   * **Azure Cloud Shell** = cloud-based scripting environment, ie a CLI/PowerShell to manage Azure from anywhere via scripts, based on Ubuntu container
@@ -92,17 +97,17 @@ Azure provides more than 100 services that enable you to do everything from runn
 
 ### Storage Services
 
-* **Azure Disk Storage** = provides persistent drive storage to VM/apps via cloud disk emulation (à la Windows _C:_), comes in different sizes, types (HDD/SSD), performance tiers (hence price)
+* **Azure Disk Storage** = provides persistent drive storage to VM/apps via cloud disk emulation (à la Windows *C:*), comes in different sizes, types (HDD/SSD), performance tiers (hence price)
 * Azure Storage Account = highly durable (99.999999999%) & scalable (PB of data) group of storage services to store files, messages & semi-structured data
   * **Azure Blob Storage** = unstructured data (eg images, videos, backups) grouped in containers
-  * **Azure File Storage** (AFS) = fully managed file shares (SMB shared drive protocol à la Windows _Map network drive…_, NFS), to extend on-premise file shares or implement lift-and-shift scenarios
+  * **Azure File Storage** (AFS) = fully managed file shares (SMB shared drive protocol à la Windows *Map network drive…*, NFS), to extend on-premise file shares or implement lift-and-shift scenarios
   * **Azure Queue Storage** = messaging service for decoupled apps (à la RabbitMQ, ie to process small messages asynchronously in a queue)
   * **Azure Tables Storage** = semi-structured NoSQL key-value DB (for when foreign joins/keys, relationships or strict shema are not needed, for fast access)
   * **Shared Access Signature** (SAS) = secure time-limited token granting delegated access to Azure Storage resources without exposing account keys (appended to storage URL as query parameters)
 * Storage Tiers
-  * _Hot_ = live, frequently accessed data
-  * _Cool_ = infrequently accessed data (lower availability, high durability, cheaper eg for backups)
-  * _Archive_ = rarely (if-ever) accessed data (longest access times eg in hours, cheapest)
+  * *Hot* = live, frequently accessed data
+  * *Cool* = infrequently accessed data (lower availability, high durability, cheaper eg for backups)
+  * *Archive* = rarely (if-ever) accessed data (longest access times eg in hours, cheapest)
 
 ### Database Services
 
@@ -176,7 +181,7 @@ Azure provides more than 100 services that enable you to do everything from runn
   * **Blueprint Assignment** = describes where it should happen (package deployment)
 * **Azure Policy** = wider (governance/security/compliance/cost management) configuration rules to condition & effect resource operations
   * It constitutes a third level of validation once request properties & user permission have already passed
-  * There are plenty of built-in policies defined by Microsoft (eg _Allowed locations_, _Allowed resource types_, _Allowed SKUs_, _Inherit resource tags_), and custom definitions can be added
+  * There are plenty of built-in policies defined by Microsoft (eg *Allowed locations*, *Allowed resource types*, *Allowed SKUs*, *Inherit resource tags*), and custom definitions can be added
   * **Policy Assignment** = assign a policy definition/initiative to a(ny) scope (or exclude them)
   * **Policy Definition** = defines what should happen, ie condition (if/else) & effect (deny/audit/append/modify/etc)
   * **Policy Initiative** = group of policiy definitions (to apply in bulk)
@@ -213,10 +218,10 @@ Azure provides more than 100 services that enable you to do everything from runn
 * **Managed Identity** = application account tied to a specific service
 * **Microsoft Entra (ID)** (formerly Azure Active Directory) = family of identity & network access products, let organizations implement Zero Trust security strategy, and verify/validate/check identity & permissions, OAuth/OIDC
 * **Role-Based Access Control** (RBAC) = authorization system built on Azure Resource Manager, designed for fine-grained access management of resources
-* **Role** = collection of actions that assigned identities will be able to perform (ie Microsoft default or custom named permissions, eg _DB Admin_ role can create/update a DB)
+* **Role** = collection of actions that assigned identities will be able to perform (ie Microsoft default or custom named permissions, eg *DB Admin* role can create/update a DB)
 * **Role Assignment** = combination of role definition + security principal + scope
 * **Security Principal** = Azure (identity) object (ie user/group/service principal/managed identity) that can be assigned a role (authorization context)
-* **Security Principal Assignment** = _who can do it?_
+* **Security Principal Assignment** = *who can do it?*
 * **Service Principal** = Azure application account
 
 ### Security, Privacy, Compliance
@@ -233,7 +238,15 @@ Documents & platforms to manage legal requirements and formalize security concer
 * **Online Services Terms** (OST) = document describing legal agreement (licensing terms about what users can/cannot do) to use online services
 * **Trust Center** = a one-stop-shop website to review all info about security/compliance/privacy/policies/practices for all online services
 
-## TODO
+## GUI
 
-* Deploy a web app to Azure App Service (episode 9 @ 18:00)
-* [Create an Azure resource](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/7-exercise-create-azure-resource)
+### Resource Group
+
+* *Overview*
+* *Activity log*
+* *Access Control (IAM)*
+  * **Check access** > *Group* > *Members* > *Add members* & *Remove*
+  * *Role assignments*
+  * *Roles*
+  * *Deny assignments*
+* *Tags*

@@ -1,6 +1,10 @@
 # Software Architecture
 
-* _You might not think that programmers are artists, but programming is an extremely creative profession. It's logic-based creativity._ — John Romero
+* *You might not think that programmers are artists, but programming is an extremely creative profession. It's logic-based creativity.* — John Romero
+
+## Quick Tips
+
+* [Keep a Changelog](https://keepachangelog.com) = curate human-readable *CHANGELOG.md* (not git log dumps), with `Unreleased` & per-version sections grouped by Added/Changed/Deprecated/Removed/Fixed/Security
 
 ## Glossary
 
@@ -18,7 +22,7 @@
 * **Enterprise Service Bus** (ESB) = communication system between distributed SOA applications, a special case of client-server in which any application can behave as either
 * **Framework** = architectural style, boilerplate alleviating, toolschain complementing an existing language
 * **GDPR** (General Data Protection Regulation)
-  * All people _living_ in Europe, and **all** digital marketing data (eg cookies but also dynamic IP)
+  * All people *living* in Europe, and **all** digital marketing data (eg cookies but also dynamic IP)
   * Doesn't require consent to collect and process data required to run the site, but only for a well-defined, transparent purpose
   * A deletion request might lead to possibly only the anonymization of data, and some data **must** be kept for some time (eg financial records)
 * **Hexagonal Architecture** = Domain no longer depends on Data (as in n-layered architecture) but holds ports (ie repository interfaces) that are implemented in Data
@@ -26,7 +30,7 @@
 * **Law of Demeter** = don't access a property's sub-properties (eg `a.b.c`)
 * **Marshalling** = transforming one live object's memory representation into a format suitable for storage/transmission between different runtimes (broader than only serialization)
 * **Middleware** = interception layer in a processing pipeline (eg HTTP requests) that applies shared behavior around a core operation without being that operation itself (eg auth, error handling, logging, messaging, transactions)
-* **Mixin** = in OO, a feature-able class that can be _included_ without being inherited from (eg C# `IEquatable`, Ruby include, JS extend/assign), promoting reusability & multiple inheritance
+* **Mixin** = in OO, a feature-able class that can be *included* without being inherited from (eg C# `IEquatable`, Ruby include, JS extend/assign), promoting reusability & multiple inheritance
 * **Model-View-Controller** (MVC) = model is business data & rules (domain entities, DTOs, validation logic), view (eg HTML), controllers (incoming HTTP requests) return a view (ie HTML, not JSON like a simple WebAPI)
 * **Module** = a function or class or file (depending on langages), embodying modularity/reusability through decomposing treatment parts and minimizing hard dependencies
 * **Offline First** or **Local First** = designing an app with lack of connection baked in from scratch as part of normal operation, and eventual sync to share data across devices
@@ -36,14 +40,14 @@
   * **Parametric** = generic functions
   * **Subtyping** = using base class in place of a variety of children (à la ESI)
 * Programming Styles
-  * **Declarative Programming** = focuses on _what_ is to be done (end goal configuration) and lets system handle _how_ things must be done (low-level logic is still performed imperatively under the hood)
+  * **Declarative Programming** = focuses on *what* is to be done (end goal configuration) and lets system handle *how* things must be done (low-level logic is still performed imperatively under the hood)
   * **Functional Programming** = pure functions as 1st class without side-effects, immutability, declarative code
   * **Reactive Programming** = data streams & propagation of changes (ie when something changes, other elements depending on it get updated)
 * **Requirement** = design mandate, must be testable
 * **SDK** (Software Development Kit) = set of APIs, compilers, debuggers, documentation, libraries, profilers and tools created by language developers to serve as basis for development
 * **Security** = Confidentiality + Integrity + Availability (CIA)
 * **Single Point of Failure** = system part that halts the entire system if it fails
-* [SOLID](https://en.wikipedia.org/wiki/SOLID) (OO design guidelines by _Robert C. Martin_) = make code flexible/maintainable/testable/understandable (implicit by today's modern architectural frameworks/standards)
+* [SOLID](https://en.wikipedia.org/wiki/SOLID) (OO design guidelines by *Robert C. Martin*) = make code flexible/maintainable/testable/understandable (implicit by today's modern architectural frameworks/standards)
   * **Single-Responsibility Principle** = a class should have only one & only one reason to change
   * **Open/Closed Principle** (Open for extension, Closed for modification) = new behaviors can be added without modifying existing code (ie append-only)
   * **Liskov Substitution Principle** = class instance can be replaced by subclass instance without breaking expectations (eg `Square : Rectangle` may be troublesome for some usecases)
@@ -95,4 +99,4 @@
 * **Inversion of control** (IoC) = custom code receives control of flow (or its dependencies in case of **DI**) from a generic framework (eg via providing callbacks) that handles boilerplate treatment (eg GUI)
 * **Repository** = abstracts data access/persistence concerns behind reusable interfaces (often a generic CRUD plus entity-specific ones), making business layer agnostic of underlying storage implementation
 * **Singleton** = a Single instance; hard to test
-* **Unit of Work** = accumulates/tracks ordered changes affecting a DB during a _work_ session, persist/rollback them as a single logical/business atomic operation/transaction (ie repo layer level transactionability)
+* **Unit of Work** = accumulates/tracks ordered changes affecting a DB during a *work* session, persist/rollback them as a single logical/business atomic operation/transaction (ie repo layer level transactionability)

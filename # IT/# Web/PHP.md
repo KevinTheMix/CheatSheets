@@ -5,7 +5,7 @@ Dynamic typing server-side scripting language, written in C & C++.
 ## Glossary
 
 * [Error Control Operators](https://www.php.net/manual/en/language.operators.errorcontrol.php) = suppresses error messages by preceding any expression (methods, etc.) with `@`
-* [Expression](https://www.php.net/manual/en/language.expressions.php) = anything that has a value (eg `123`, `$var`, `f()`: all user-defined functions return at least _null_)
+* [Expression](https://www.php.net/manual/en/language.expressions.php) = anything that has a value (eg `123`, `$var`, `f()`: all user-defined functions return at least *null*)
 * **Reference** = address (eg `&$reference`)
 * **LAMP** = Linux Apache MySQL PHP
 * **WAMP** = Windows Apache MySQL PHP
@@ -15,7 +15,7 @@ Dynamic typing server-side scripting language, written in C & C++.
 * `#` = a comment (same as `//`)
 * `===` = same value and type
 * `??` (PHP7) = à la .NET `?.` operator
-* `void` = function return value indicating no value (but the function will still _return_ `null`)
+* `void` = function return value indicating no value (but the function will still *return* `null`)
 
 * `include()`
 * `require()`
@@ -24,18 +24,18 @@ Dynamic typing server-side scripting language, written in C & C++.
 * `passthru()` = executes an external program (like `exec`) & display raw output
 * `die($message)` or `exit($message)` = (outputs message) & exits script
 * `echo($text)` = prints on screen, can take multiple parameters, not really a function and returns no value thus **cannot be used as expression**
-* `print($text)` = prints on screen, takes one parameter, return value _1_, slower than echo
+* `print($text)` = prints on screen, takes one parameter, return value *1*, slower than echo
 
 ### Variables
 
-Variables must start with letter or _underscore_ (eg `$alphanumeric_`)
+Variables must start with letter or *underscore* (eg `$alphanumeric_`)
 
 * `mixed var` = accepts all types ([Mixed](https://www.php.net/manual/en/language.types.mixed.php) is top type)
 * `var_dump($koko)` = raw view of variable
 * `gettype($koko)` = gets variable type as string
 * `unset($koko)` = remove variable from existence
 * `isset($koko)` = true if variable is set and is not null
-* `empty($koko)` = true if varialbe is `null`, `false`, `0`, `"0"`, `""`, _unset_ (not set at all)
+* `empty($koko)` = true if varialbe is `null`, `false`, `0`, `"0"`, `""`, *unset* (not set at all)
 * `is_null($koko)` = true if variable is null
 
 ### Strings
@@ -46,7 +46,7 @@ Variables must start with letter or _underscore_ (eg `$alphanumeric_`)
 * `strlen($string)` = string length/size
 * `strrchr($haystack, $needle)` = returns the end of haystack that follows the last occurence of needle (eg `strrchr(file.htm,'.')` yields `".htm"`)
 * `substr($string, $start, $end=null)` = returns a string segment
-* `eregi($pattern, $string)` (_deprecated_) = case-insensitive regular expression match
+* `eregi($pattern, $string)` (*deprecated*) = case-insensitive regular expression match
 * `preg_match($pattern, $subject, &$matches)` = regular expression match
 
 ### Collections
@@ -89,7 +89,7 @@ Arrays are actually ordered maps (aka hashtables ie values-keys associations), a
 * `move_uploaded_file($filepath)` = moves uploaded file
 * `file_get_contents({filename})` = read entire contents into string
 
-* _MAX\_FILE\_SIZE_ = name of a HTML element associated with a file upload form indicating uploaded file max size
+* *MAX_FILE_SIZE* = name of a HTML element associated with a file upload form indicating uploaded file max size
 * `$_FILES` = associative array of items uploaded to current script via HTTP POST
 * `$_GET` = associative array of parameters passed from URL query string (get one via `$_GET["parameter"]`)
 * `$_POST` = associative array of parameters passed via HTTP POST (get one via `$_POST["parameter"]`)
@@ -99,15 +99,15 @@ Arrays are actually ordered maps (aka hashtables ie values-keys associations), a
 ## Extensions
 
 * **Apache HTTP Server** = closs-platform web-server
-  * Config file _httpd.conf_ is located in _C:\Program Files\WAMP\bin\apache\Apache2.4.4\conf_
-  * Improper config can be discovered in _Windows Event Viewer_
-  * _DocumentRoot_ = Server web directory (default: _www_)
+  * Config file *httpd.conf* is located in *C:\Program Files\WAMP\bin\apache\Apache2.4.4\conf*
+  * Improper config can be discovered in *Windows Event Viewer*
+  * *DocumentRoot* = Server web directory (default: *www*)
 * **CodeIgniter** = MVC for PHP
 * **EasyPHP** = Apache, MySQL, Php(MyAdmin) web server
 * **Laravel** = web application framework
 * **phpMyAdmin** = MySQL administration portable web app in PHP
-* **PhpStorm** = PHP + JavaScript IDE (contains WebStorm, _$199_)
+* **PhpStorm** = PHP + JavaScript IDE (contains WebStorm, *$199*)
 * **Symfony** = set of reusable php components & framework for web project
-* **Twig** (_Symfony_) = template engine
+* **Twig** (*Symfony*) = template engine
 * **WampServer** = WAMP (Apache, MySQL, PHP)
 * **Zend Framework** = PHP framework (OO, MVC, coding best practices)

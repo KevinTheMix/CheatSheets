@@ -140,3 +140,7 @@ In person or electronic.
 * **Parrot (Security) OS** = FOSS portable Debian-based OS with 600 tools (for pentesting, security & development)
 * **PEASS** (Priviledge Escalation Awesome Scripts Suite) = scans & reports possible privilege escalation (due to misconfiguration) paths on Windows/Unix/MacOS
 * **Pwnbox** = customized online Parrot Security Linux distribution with many hacking tools pre-installed
+
+### Reverse Engineering
+
+* **Ghidra** (by *NSA*) = FOSS software reverse engineering (SRE) framework, disassembler/decompiler (no built-in AI)

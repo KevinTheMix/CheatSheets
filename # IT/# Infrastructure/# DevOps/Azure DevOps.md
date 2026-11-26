@@ -9,12 +9,14 @@
 
 ## Glossary
 
-* *AzureKeyVault@2* (task, where *@2* is obligatory major version pin) = downloads Azure Key Vault secrets as secret (masked) pipeline variables, usable in later steps as `$(secret-name)`
-  * `azureSubscription` = Azure Resource Manager service connection; its service principal needs *Get* + *List* on secrets (access policy) or the *Key Vault Secrets User* role (RBAC)
-  * `SecretsFilter` = `'*'` (all) or comma-separated secret names; `RunAsPreJob: true` = fetch before any other step so secrets are available to the whole job
-  * Secret variables are NOT exposed as env vars to scripts automatically: map them explicitly via pipeline YAML `env:` section (eg `MY_PWD: $(my-pwd)`)
 * **Azure Resource Manager (ARM)** = Azure's deployment/management layer: every create/update/delete of an Azure resource (from Portal, CLI, PowerShell, Terraform…) goes through its API
   * Referenced by Azure tasks via their `azureSubscription` input; what they can do depends on the RBAC roles granted to that identity
+* **Built-in tasks** = steps shipped with Azure DevOps pipelines, referenced in YAML as `task: <Name>@<major version>`
+  * *AzureKeyVault@2* (*@2* is obligatory major version pin) = downloads Azure Key Vault secrets as secret (masked) pipeline variables, usable in later steps as `$(secret-name)`
+    * `azureSubscription` = Azure Resource Manager service connection, its service principal needs *Get* + *List* on secrets (access policy) or the *Key Vault Secrets User* role (RBAC)
+    * `SecretsFilter` = `'*'` (all) or comma-separated secret names, `RunAsPreJob: true` = fetch before any other step so secrets are available to whole job
+    * Secret variables are NOT exposed as env vars to scripts automatically: map them explicitly via pipeline YAML `env:` section (eg `MY_PWD: $(my-pwd)`)
+  * *Docker@2* = builds/pushes images, logs in/out of a registry, starts/stops containers (`command` input, default `buildAndPush`)
 * **Service Connection** = manage endpoints/tokens to external services
   * *ARM service connection* = credential pipelines use to authenticate to Azure, backed by a service principal or managed identity (workload identity federation recommended over client secret), scoped to a subscription/management group/resource group
 
