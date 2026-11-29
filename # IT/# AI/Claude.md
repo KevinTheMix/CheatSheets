@@ -17,8 +17,8 @@
 
 ## Glossary
 
-* _CLAUDE.md_ = file whose contents are included in every single request (**keep it lean!**)
-* **Agent SDK** = call Claude Code agents as a library (eg Python library _claude\_agent\_sdk_) to use in code/script
+* *CLAUDE.md* = file whose contents are included in every single request (**keep it lean!**)
+* **Agent SDK** = call Claude Code agents as a library (eg Python library *claude_agent_sdk*) to use in code/script
 * **Claude Code** = coding CLI for agentic workflows
 * **Claude.ai** = web-based chat (à la ChatGPT, also exists as desktop app with access to MCP servers, Chrome extension, Excel plugin)
 * **Cowork** (initially a separate product, integrated to chat in 09/2026) = task-oriented work using connectors & skills
@@ -38,10 +38,14 @@
   * `--allowedTools {tool}` = eg `Bash(git log:*)`
   * `--output-format {format}` = receives response in given format (eg `json`)
 
+## Claude.ai
+
+* `Ctrl + Shift + K` = search
+
 ## Inputs & Shortcuts
 
 * `/compact` = discard existing context window and replace it with a shorter summary (to avoid context rot)
-* `/init` = analyzes project (architecture) & adds a _CLAUDE.md_ file
+* `/init` = analyzes project (architecture) & adds a *CLAUDE.md* file
 * `/login`
 * `/tui` = print active terminal renderer
   * `/tui default` = switch to classic renderer (relaunches with conversation intact)

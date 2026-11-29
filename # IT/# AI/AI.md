@@ -12,7 +12,7 @@
 * **Deep Learning** = ML subset based on artificial neural networks with representation learning
   * **Deep neural network** (DNN) = an artificial neural network with multiple layers between the I/O layers
 * **Feature Learning** (aka Representation Learning) = techniques for feature detection or classification of raw data
-* **Genetic Algorithm** (GA) = do the evolution baby (eg **NEAT** (_NeuroEvolution of Augmenting Topologies_))
+* **Genetic Algorithm** (GA) = do the evolution baby (eg **NEAT** (*NeuroEvolution of Augmenting Topologies*))
   * Eg [HTML5 Genetic Cars 2](https://rednuht.org/genetic_cars_2)
   * Eg [CodinGame Pod Racing](https://files.magusgeek.com/csb/csb_en.html)
 * [ImageNet](http://www.image-net.org) = image DB organized according to WordNet hierarchy
@@ -26,10 +26,10 @@
 * **Unsupervised learning** = learns from unlabeled/untagged data, through mimicry like people
 * [WordNet](https://wordnet.princeton.edu) = large English lexical DB (of nouns/verbs/adjectives/adverbs)
 
-* _Label4.ai_ = deepfake detection (audio/image/video/documents) tool by a French company
-* _DeepMind_ = British AI company acquired by Google
-* _JupyterLab_ = notebooks, code & data with a flexible interface
-* _Jupyter Notebook_ = online shared inlined analysis/reporting scripting supporting a variety of programming languages
-* _Kaggle_ = platform with common datasets (for training)
-* _PyTorch_ = FOSS ML/deep learning framework based on Torch library developed by Meta AI
-* _TensorFlow_ = FOSS (Python/JS/C++/Java) library for machine learning, for DNNs training & inference, developed by Google
+* *Label4.ai* = deepfake detection (audio/image/video/documents) tool by a French company
+* *DeepMind* = British AI company acquired by Google
+* *JupyterLab* = notebooks, code & data with a flexible interface
+* *Jupyter Notebook* = online shared inlined analysis/reporting scripting supporting a variety of programming languages
+* *Kaggle* = platform with common datasets (for training)
+* *PyTorch* = FOSS ML/deep learning framework based on Torch library developed by Meta AI
+* *TensorFlow* = FOSS (Python/JS/C++/Java) library for machine learning, for DNNs training & inference, developed by Google

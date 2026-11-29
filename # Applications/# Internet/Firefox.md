@@ -4,10 +4,7 @@
 
 * Firefox supports full application-layer SOCKS4/SOCKS5 proxy protocol
 * You can block requests to URL or domains, which is useful to debug OAuth callbacks and obtain a one-time authorization code without consuming it immediately
-
-### Troubleshooting
-
-* [Drag&Drop URLs to Windows not working](https://support.mozilla.org/en-US/kb/windows-administrator-launcher-process-error-fix)
+* Cannot screenshot tweets because of too long titles or special characters => either use Copy instead, or shorten title via Console `document.title = "tweet"`
 
 ## Glossary
 
@@ -64,7 +61,7 @@
 * `Ctrl + E/K` = search (bar)
 * `Ctrl + U` = Page Source
 * `Ctrl + Shift + J` = (master) Browser Console (able to log from all sources, eg a standalone popup page)
-* `Ctrl + Shift + K` = opens console and/or jumps focus to it
+* `Ctrl + Shift + K` = opens Console and/or jumps focus to it
 * `Ctrl + Shift + M` = Responsive Design Mode
 * `Ctrl + Shift + X` = toggle left-to-right text
 * `Ctrl + (Shift +) Tab` = next/previous tab
