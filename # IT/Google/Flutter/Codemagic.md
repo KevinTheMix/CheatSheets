@@ -26,28 +26,7 @@ CI/CD for Android, iOS, Flutter & React Native.
 
 ## Environment
 
-### codemagic.yaml
-
-* Placed at repo root; defines one or more workflows (each = independent build config)
-* Top-level keys
-  * `definitions` (optional) = reusable YAML anchors (eg shared scripts/env)
-  * `workflows` = map of workflow ids
-* Workflow keys (under `workflows.<id>`)
-  * `artifacts` = glob patterns of files to keep (eg `build/**/outputs/**/*.aab`)
-  * `cache` = `cache_paths` list
-  * `environment` = build setup
-    * `android_signing` = keystore reference(s) from *Code signing identities* (exposes `CM_KEYSTORE_*` & `CM_KEY_*` env vars)
-    * `flutter`/`xcode`/`java` = tool versions (eg `stable`)
-    * `groups` = references UI-defined variable groups (secrets go there, marked *Secure*)
-    * `vars` = plain-text environmment variables, stored in repo
-  * `instance_type` = build machine (eg `mac_mini_m2`, `linux_x2`)
-  * `max_build_duration` = minutes before build is killed
-  * `name` = display name
-  * `publishing` = `email`, `google_play` (`credentials`, `track`), `slack`...
-  * `scripts` = ordered build steps (`name` + `script`), run before `artifacts`
-  * `triggering` = `events` (`push`/`pull_request`/`tag`), with `branch_patterns`/`tag_patterns`
-
-### GUI Menus
+### GUI
 
 * **Applications** = edit application configuration, start new build
   * *codemagic.yaml* = versioned config-as-code alternative to [Workflow Editor](#gui-workflow-editor) (workflows, scripts, triggers, publishing), committed at repo root
@@ -67,7 +46,7 @@ CI/CD for Android, iOS, Flutter & React Native.
       * Note that in *GitHub Settings > Actions > Repository secrets*, a  keystore file appears as base-64 encoded (write-only secret) text
   * *Danger zone* = delete account
 
-### GUI Workflow Editor
+#### Workflow Editor
 
 * Set a [Github Webhook](https://github.com/<user>/<repository>/settings/hooks) pointing to Codemagic endpoint URL (in *Webhooks* tab)
 * Build for platforms = *Android*
@@ -95,7 +74,7 @@ CI/CD for Android, iOS, Flutter & React Native.
   * Note that that lets Codemagic generate its own *upload-keystore.jks* (in android/app/) & *key.properties* files using those settings
 * Notifications > Email = (enabled)
 
-#### Pre-build script
+##### Pre-build script
 
 Generate freezed/riverpod files (with caching):
 
@@ -123,3 +102,24 @@ BUILD=$(git rev-list --count HEAD)
 echo "Setting version to $VERSION+$BUILD"
 sed -i.bak "s/^version:.*/version: $VERSION+$BUILD/" pubspec.yaml
 ```
+
+### codemagic.yaml
+
+* Placed at repo root; defines one or more workflows (each = independent build config)
+* Top-level keys
+  * `definitions` (optional) = reusable YAML anchors (eg shared scripts/env)
+  * `workflows` = map of workflow ids
+* Workflow keys (under `workflows.<id>`)
+  * `artifacts` = glob patterns of files to keep (eg `build/**/outputs/**/*.aab`)
+  * `cache` = `cache_paths` list
+  * `environment` = build setup
+    * `android_signing` = keystore reference(s) from *Code signing identities* (exposes `CM_KEYSTORE_*` & `CM_KEY_*` env vars)
+    * `flutter`/`xcode`/`java` = tool versions (eg `stable`)
+    * `groups` = references UI-defined variable groups (secrets go there, marked *Secure*)
+    * `vars` = plain-text environmment variables, stored in repo
+  * `instance_type` = build machine (eg `mac_mini_m2`, `linux_x2`)
+  * `max_build_duration` = minutes before build is killed
+  * `name` = display name
+  * `publishing` = `email`, `google_play` (`credentials`, `track`), `slack`...
+  * `scripts` = ordered build steps (`name` + `script`), run before `artifacts`
+  * `triggering` = `events` (`push`/`pull_request`/`tag`), with `branch_patterns`/`tag_patterns`
