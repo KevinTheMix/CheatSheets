@@ -51,6 +51,9 @@ GitHub is a web platform hosting (mostly software) projects using Git.
 ## GUI
 
 * **Code**
+  * *Branches*
+    * *Active branches* = committed to within last 3 months
+    * *Stale branches* = no activity for past 3 months
 * **Issues**
 * **Pull requests**
 * **Actions**

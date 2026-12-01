@@ -4,21 +4,21 @@
 
 ## Quick Tips
 
-* _con.txt_ file = [forbidden file name](https://www.reddit.com/r/todayilearned/comments/a0zht/til_that_you_cant_create_a_file_in_windows_called/c0fcr5n)
-* _nul.txt_ & _foo_ = [forbidden file names](https://old.reddit.com/r/programming/comments/9bzrx/wtf_the_maximum_path_length_in_win32_is_260_chars)
+* *con.txt* file = [forbidden file name](https://www.reddit.com/r/todayilearned/comments/a0zht/til_that_you_cant_create_a_file_in_windows_called/c0fcr5n)
+* *nul.txt* & *foo* = [forbidden file names](https://old.reddit.com/r/programming/comments/9bzrx/wtf_the_maximum_path_length_in_win32_is_260_chars)
 * Search by file size = `size: >1000MB AND < 3GB` (or `size:` and select listed proposition)
 * View current **CD Key**
   * CMD = `wmic path softwareLicensingService get OA3xOriginalProductKey`
   * PowerShell = `(Get-WmiObject -query 'select * from SoftwareLicensingService').OA3xOriginalProductKey`
-  * Registry = `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SoftwareProtectionPlatform` > _BackupProductKeyDefault_
+  * Registry = `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SoftwareProtectionPlatform` > *BackupProductKeyDefault*
 * [How to turn a PC into a Wi-fi hotspot](http://www.reddit.com/r/YouShouldKnow/comments/2bqfvi/ysk_how_to_turn_your_pc_into_a_wifi_hotspot)
-* Create an invisible/hidden folder = name a folder `" "` (ie a no-Break Space, CharMap _U+00A0_, _Alt+255_ or _Alt+0160_), then change folder icon to a blank one
+* Create an invisible/hidden folder = name a folder `" "` (ie a no-Break Space, CharMap *U+00A0*, *Alt+255* or *Alt+0160*), then change folder icon to a blank one
 * `Shift + Right-Click` = old context menu (alternatively, run `reg add HKCU\Software\Classes\CLSID{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32 /ve /d "" /f` as admin)
 
 ## Glossary
 
-* _.bat_ = old legacy DOS/Win9x-era script (for compatibility)
-* _.cmd_ = newer Windows NT-specific style script for modern Windows command (ie _cmd.exe_) processor
+* *.bat* = old legacy DOS/Win9x-era script (for compatibility)
+* *.cmd* = newer Windows NT-specific style script for modern Windows command (ie *cmd.exe*) processor
 * **BitLocker** = logical volume & full disk encryption (FDE) using a Volume Master Key (VMK), ie everything is encrypted including OS itself
 * **BitLocker To Go** = encrypt removable USB flash drives
 * **Encrypting File System** (EFS) = NTFS 3.0 feature providing FS-level encryption to specific files/folders (using user username/password, while OS is running, in file/folder Properties > (Attributes:) Advanced)
@@ -33,7 +33,7 @@
 * **Reliability Monitor** = review computer reliability/problem history
 * **Safe Mode** (FR: Mode Sans Échec) = loads bare minimum OS to troubleshoot/remove malware
 * **Sysinternals** = various semi-official Microsoft system utilities (Process Explorer, Windows Task Manager, Autoruns, RootkitRevealer, defragmentation tools)
-  * _sdelete_ = securely delete files
+  * *sdelete* = securely delete files
 * **User Account Control** (UAC) = popup dialog when an action requires elevated privilege (user must be logged as admin or be presented with credentials, exactly à la Unix `sudo`)
 * **Windows ADK** (Assessmant & Deployment Kit) = create your own Windows PE
 * **Windows Features** = turn Windows features on/off (Windows Media Player Legacy, MSMQ, Print to PDF, XPS, PowerShell, WSL)
@@ -41,7 +41,7 @@
 * **Windows Hypervisor Platform** = API layer that allows hypervisor-based virtualization (used eg by WSL2, Docker Desktop)
 * **Windows PE** (Pre-installation Environment) = recovery console booted from CD/DVD/USB when even Safe Mode isn't available, able to repair boot records/sectors
 * **Windows Recovery Environment** = GUI-based recovery menu loaded before OS is loaded (eg repair startup, restore system, uninstall updates, Command Prompt **warning** with full FS access)
-  * Access via _Settings > System > Recovery > Advanced startup > Restart now_ (or hold `Shift` while clicking Restart)
+  * Access via *Settings > System > Recovery > Advanced startup > Restart now* (or hold `Shift` while clicking Restart)
 * **Windows Subsystem for Linux** (WSL) = component that allows use of a Linux environment from within Windows without a full VM or dual boot, requires a distribution to be downloaded & installed
   * **WSL 1** = uses a compatibility layer to run Linux (ELF) executables via Linux system calls implemented in Windows kernel
   * **WSL 2** = uses a real Linux kernel via a managed VM (Hyper-V)
@@ -50,7 +50,7 @@
 
 ### Network
 
-* Shares ending with _$_ are hidden (from discovery, but can be still accessed by name)
+* Shares ending with *$* are hidden (from discovery, but can be still accessed by name)
 * **Active Directory** (AD) = LDAP-based directory service for Windows domain networks using a number of standardized protocols to provide a variety of network services (eg DNS-based naming)
 * **Active Directory Federation Services** (ADFS) = provides claims-based SSO across organizational boundaries
 * **NTFS** = per user/group permissions on local file system (in file/folder Properties > Security)
@@ -62,7 +62,7 @@
 * **Windows Domain** = business network configuration, with centralized authentication & device access
 * **Windows Workgroups** = home network configuration, logical groups of network devices that act as standalone systems, each peers connecting with their own set of ID/password
 
-* _hosts_ (file) = local DNS rules file (edit in `C:\Windows\System32\drivers\etc` with admin privileges, then run `ipconfig /flushdns`)
+* *hosts* (file) = local DNS rules file (edit in `C:\Windows\System32\drivers\etc` with admin privileges, then run `ipconfig /flushdns`)
 
 ### Versions
 
@@ -148,10 +148,11 @@
 ## Run (Win +R or Start Menu)
 
 * `Ctrl + Shift + Enter` = Run as administrator
-* _%APPDATA%_ = `C:\Users\<user>\AppData\Roaming\`
-* _%LOCALAPPDATA%_ = `C:\Users\<user>\AppData\Local\`
-* _%USERPROFILE%_ or simply `.` = user folder
-* _%WINDIR%_ = Windows folder
+* *%APPDATA%* = `C:\Users\<user>\AppData\Roaming\`
+* *%LOCALAPPDATA%* = `C:\Users\<user>\AppData\Local\`
+* *%TEMP%* = `C:\Users\<user>\AppData\Local\Temp`
+* *%USERPROFILE%* or simply `.` = user folder
+* *%WINDIR%* = Windows folder
 
 * `appwiz.cpl` = Programs & Features (add/uninstall an application)
 * `certmgr.msc` = Certificates (Current User)
@@ -177,18 +178,18 @@
 * `optionalfeatures` = Turn Windows features on or off
 * `perfmon(.msc)` (Performance Monitor) = customizable long-term OS metrics/statistics with save-able reports & alerts/automated actions
 * `pnputil` = drivers/Plug&Play utility (can force-delete drivers, run as admin)
-* `regedit` = Registry Editor (export/restore to a _.reg_ file)
-  * _HKEY\_CLASSES\_ROOT_
-  * _HKEY\_CURRENT\_USER_
-  * _HKEY\_LOCAL\_MACHINE_
-  * _HKEY\_USERS_
-  * _HKEY\_CURRENT\_CONFIG_
+* `regedit` = Registry Editor (export/restore to a *.reg* file)
+  * *HKEY_CLASSES_ROOT*
+  * *HKEY_CURRENT_USER*
+  * *HKEY_LOCAL_MACHINE*
+  * *HKEY_USERS*
+  * *HKEY_CURRENT_CONFIG*
 * `resmon` = Resource Monitor (CPU, Disk, Memory, Network)
 * `services(.exe)` = component services, Event viewer, Windows Services
 * `services.msc` = Services
 * `shell:appsfolder` = opens Apps folder (Windows 10+ only)
 * `shell:startup` = opens Startup folder (Windows launch applications)
-* `taskmgr -d` = _classic_ Task Manager
+* `taskmgr -d` = *classic* Task Manager
 * `taskschd.msc` (Task Scheduler) = run applications at a particular date/time & on a recurring basis
 * `tpm.msc` = Trusted Platform Module (TPM) Management
 * `winver` = About Windows (version, build, etc)
@@ -197,13 +198,13 @@
 
 Commands are fully case-insensitive.
 
-* `@` = suppresses command echoing (_obsolete_, eg in old scripts, `@echo off` was used to prevent displaying _echo off_ once before command effect applies)
+* `@` = suppresses command echoing (*obsolete*, eg in old scripts, `@echo off` was used to prevent displaying *echo off* once before command effect applies)
 
 * `arp` = display/modify IP-to-Physical (ie MAC) address translatin tables used by Address Resolution Protocol (ARP)
   * `-a` = display current ARP entries
 * `cd` or `chdir` = change directory (`\` for root folders, hit tab to cycle)
 * `certutil -hashfile <file> [MD5|SHA256]` = generates checksum for given file using provided algorithm
-* `chkdsk (<volume>)` (_as admin_) = check (current if none specified) disk
+* `chkdsk (<volume>)` (*as admin*) = check (current if none specified) disk
   * `/f` = scan & fixes errors (requires volume not in use, or run at next start)
   * `/r` = locate bad sectors, one by one (much longer, implies `/f`)
 * `cls` = clear screen
@@ -217,7 +218,7 @@ Commands are fully case-insensitive.
 * `defrag <volume>` = degragmenter
 * `del <file(s)>` = delete one or more files
 * `dir` = lists files (`/B` show only names)
-* `diskpart` (**Microsoft DiskPart**, _as admin_) = disk/partition/volume management CLI utility (`help` to list available commands)
+* `diskpart` (**Microsoft DiskPart**, *as admin*) = disk/partition/volume management CLI utility (`help` to list available commands)
   * `list disk` = displays (physical) disks (with size)
   * `list partition` = displays partitions on selected disk
   * `list volume` = displays volumes (with letter, label, FS, size)
@@ -230,7 +231,7 @@ Commands are fully case-insensitive.
   * `<value>` = display a value
   * `%<variable>%` = display a variable
 * `for %i in (<pattern>) do <statement>` (pattern can be files/strings of fixed words eg `(Debug Release)` or matching expression eg `(*.json)`)
-* `format <volume>` (_as admin_) = format volume (`/FS:<filesystem>` uses given filesystem ie FAT, FAT32, exFAT, NTFS, UDF, ReFS)
+* `format <volume>` (*as admin*) = format volume (`/FS:<filesystem>` uses given filesystem ie FAT, FAT32, exFAT, NTFS, UDF, ReFS)
 * `goto <label>` goes to `:<label>`
 * `gpresult` = displays AD policies information for a target user & computer
   * `/r` = shows Resultant Set of Policy aka RSoP summary
@@ -259,7 +260,7 @@ Commands are fully case-insensitive.
 * `time`
 * `type <file(s)>` = display contents of text (or not) file(s)
 * `where <command(s)>` = display command paths (searching via wildcarded patterns)
-* `whoami` = displays user name (in NTLM format eg _domain\username_), group, SID, privileges (`/all`)
+* `whoami` = displays user name (in NTLM format eg *domain\username*), group, SID, privileges (`/all`)
 * `winget` (**Windows Package Manager**) = FOSS package manager CLI for Windows 10+ to install applications (2020)
 * `wsl` (Windows Subsystem for Linux) = run a GNU/Linux environment in Windows 10+ (without VM/dualboot)
   * `--install` = initialize (run as admin)
@@ -291,11 +292,11 @@ Commands are fully case-insensitive.
     * `delete sslcert ipport=0.0.0.0:8081`
 * `netstat` (Network Statistics) = display active connections
   * `-a` = all connections & listening ports
-  * `-b` (_as admin_) = show executables involved in creating each connection
+  * `-b` (*as admin*) = show executables involved in creating each connection
   * `-n` = does not DNS-resolve foreign addresses & port numbers (ie display in numerical form)
 * `nslookup` = name server lookup from DNS servers (CName, IP addresses, cache timers)
 * `pathping` = runs traceroute to establish a map, then runs ping at each hop (25s per hop) to measure round-trip time & packet loss
 * `ping <host>` = ping host to determine round-trip time (uses ICMP, `-t` indefinitely)
 * `tracert` = determines route a packet takes to a destination (uses ICMP)
   * `-h <#>` = specifies TTL (ie number of hops/routers)
-  * For each hop/router, (by default) three round-trip measurements are sent (_*_ is a lost packet, as some routers don't reply to ICMP requests - but it still goes through them)
+  * For each hop/router, (by default) three round-trip measurements are sent (*** is a lost packet, as some routers don't reply to ICMP requests - but it still goes through them)
