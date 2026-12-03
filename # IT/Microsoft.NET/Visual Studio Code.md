@@ -9,38 +9,35 @@
 
 ## Glossary
 
+* *launch.json* (in *.vscode\**) = debug configurations (launch/attach, eg `serverReadyAction` opens a browser when a web app is ready)
+* *name.code-workspace* = **optional** multi-root workspace file (JSON), lists `folders` & shared `settings`/`extensions`/`launch`/`tasks`
+* *settings.json* = configuration file, local to repo (*.vscode\**), or user global (*%APPDATA%\Code\User\**)
 * **Agent Host Protocol** (AHP) = A standard protocol for client ↔ detached agent-host communication, making agent sessions persistent and independent of a particular IDE window
 * **Emmet** (formerly **Zen Coding**) = (built-in) advanced snippet generator for HTML, CSS, etc (cycle-browse through markup elements)
 
-## Commands
+## Environment
 
-See <https://code.visualstudio.com/docs/getstarted/keybindings>
+### Menus
 
-### Menus & Mouse
+* *File*
+  * *Save Workspace As…* = create it, *File > Open Workspace from File…* = open it
+  * *Auto Save* = Autosave
+  * *Preferences*
+    * *Keyboard Shortcuts* (`Ctrl + K, Ctrl + S`)
+      * *Transform to Uppercase/Lowercase* = [set lower/uppercase keys](https://stackoverflow.com/a/41688564/3559724)
+    * *Settings* (`Ctrl + ,`)
+      * *Text Editor*
+        * *Insert Spaces* = insert spaces on `Tab` (see [indentation settings](https://stackoverflow.com/a/29972553))
+        * *Bracket Pairs* = set parentheses matching coloured line guides (formerly an extension, now built-in)
+        * *Sticky Scroll: Enabled* = keep current scope (eg class, namespace) breadcrumb at top
+      * *Security*
+        * *Allowed UNC Hosts* = add *wsl.localhost* (allows opening WSL Ubuntu files from Windows)
+      * *Workbench*
+        * *List: Open Mode* = display file by single/double clicking Explorer files
+        * *Editor: Enable Preview* = tab preview in italics
 
-* *File > Auto Save* = Autosave
-* *File > Preferences*
-  * *Keyboard Shortcuts* (`Ctrl + K, Ctrl + S`)
-    * *Transform to Uppercase/Lowercase* = [set lower/uppercase keys](https://stackoverflow.com/a/41688564/3559724)
-  * *Settings* (`Ctrl + ,`)
-    * *Text Editor*
-      * *Insert Spaces* = insert spaces on `Tab` (see [indentation settings](https://stackoverflow.com/a/29972553))
-      * *Bracket Pairs* = set parentheses matching coloured line guides (formerly an extension, now built-in)
-      * *Sticky Scroll: Enabled* = keep current scope (eg class, namespace) breadcrumb at top
-    * *Security*
-      * *Allowed UNC Hosts* = add *wsl.localhost* (allows opening WSL Ubuntu files from Windows)
-    * *Workbench*
-      * *List: Open Mode* = display file by single/double clicking Explorer files
-      * *Editor: Enable Preview* = tab preview in italics
+### Settings
 
-#### Settings Files
-
-* *%APPDATA%\Code\User\settings.json* = user/global-level/scoped settings
-* *name.code-workspace* = **optional** multi-root workspace file (JSON), lists `folders` & shared `settings`/`extensions`/`launch`/`tasks`
-  * *File > Save Workspace As…* = create it, *File > Open Workspace from File…* = open it
-* *.vscode* = workspace-level/scoped settings
-  * *launch.json* = automatically spawn a browser when running a web app
-  * *settings.json* = workspace-scoped settings
 * [Setting by Filetype](https://code.visualstudio.com/docs/getstarted/settings#_language-specific-editor-settings)
   * Eg `"[dart]": { "editor.codeActionsOnSave": { "source.fixAll": "explicit" }, }`= automatically format code on save (eg adds missing `const`)
   * Eg `"[plaintext]": { "editor.insertSpaces": false }` = *.txt* files are referenced as *plaintext* filetype
@@ -105,26 +102,25 @@ See <https://code.visualstudio.com/docs/getstarted/keybindings>
 * `Ctrl + Shift + Y` = toggle Debug Console
 * `Ctrl + Shift + ù` = new Terminal
 * `Ctrl + Shift + P` or `F1` or *View > Command Palette* = Command Palette
-  * `Format Document`
-  * `Developer: Reload Window` = refresh UI (for when displayed information gets stale)
-  * `View: Toggle Minimap`
-  * `Terminal: Create New Terminal`
+  * *Format Document*
+  * *Developer: Reload Window* = refresh UI (for when displayed information gets stale)
+  * *File: Clear Recently Opened…* = clear all recently opened files and workspaces
+  * *Fold All*
+  * *MCP: List Servers*
+  * *Python: Select Interpreter*
+  * *View: Toggle Minimap*
 * `Ctrl + Shift + Space` = preview method full definition
 * `Ctrl + Space` = auto-complete suggestions
 * `View > Show Minimap` or *Command Palette* > `View: Toggle Minimap` = Toggle Minimap
 * `View > Toggle Word Wrap` or `Alt + Z` = Toggle Word Wrap
-
-#### Terminal
-
-* `Esc` = clears currently typed command
-* `Ctrl + Left/Right` = jump to previous/next word
-* `clear` = à la clscr
-
-### Mouse
-
-* `Right-click Explorer folder` > *Open in Integrated Terminal* = open terminal at given folder path
-* `Drag & Drop File or Tab` > `Shift` = paste source (relative) file path
-* `Drag & Drop middle button` = multi-line text block selection
+* Mouse
+  * `Right-click Explorer folder` > *Open in Integrated Terminal* = open terminal at given folder path
+  * `Drag & Drop File or Tab` > `Shift` = paste source (relative) file path
+  * `Drag & Drop middle button` = multi-line text block selection
+* Terminal
+  * `Esc` = clears currently typed command
+  * `Ctrl + Left/Right` = jump to previous/next word
+  * `clear` = à la clscr
 
 ## Snippets
 

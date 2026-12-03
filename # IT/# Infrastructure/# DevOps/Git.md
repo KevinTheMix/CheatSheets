@@ -24,7 +24,12 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
 
 ## Glossary
 
-* [Alias](https://githowto.com/aliases) = single term shorthand for a longer command (defined in any config file under the *alias* section)
+* *.gitattributes* = (binary/textual) merging and [line ending](https://stackoverflow.com/a/10855862/3559724) stragtegies per file type
+* *.gitconfig* (User), *C:/Program Files/Git/etc/gitconfig* (System), *./git/config* (Local) = configuration sections
+* *.gitignore* = optional, glob-style top-to-bottom file tracking (eg *file*, *dir/*, *dir/file*, *dir/dir/*, */absolute/*, `*` any char except `/`, `?` single char, `**` any dir depth, `!` include excluded, `[abc]` class)
+* *.gitmodules* = optional, lists each submodule's path & URL (written by `git submodule add`, read by `git submodule init/update`)
+
+* [Alias](https://githowto.com/aliases) = shorthand for longer command (defined in any config file under the *alias* section)
 * **Branch** = movable reference to a single commit (ie that branch's **tip**); history is whatever is reachable by following that commit's ancestors
   * Creating a branch = creating a new pointer to current commit (several branches can point to same commit)
   * New commits/`reset` only move pointer; commits don't belong to a branch
@@ -42,10 +47,6 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
   * Each commit holds a reference to its parent commit (or multiple parents in the case of a merge commit), forming a chain that constitutes the history of the project
   * Commits no longer referenced anywhere (eg after a hard reset) are eventually garbage collected, even if they are still cited in the reflog
   * In CLI, commits can always be specified by hash or their various references (eg *HEAD*, a branch, a tag, a reflog entry)
-* **Configuration files**
-  * *.gitconfig* (User), *C:/Program Files/Git/etc/gitconfig* (System), *./git/config* (Local) = configuration sections
-  * *.gitattributes* = (binary/textual) merging and [line ending](https://stackoverflow.com/a/10855862/3559724) stragtegies per file type
-  * *.gitignore* = glob-style top-to-bottom file tracking (eg *file*, *dir/*, *dir/file*, *dir/dir/*, */absolute/*, `*` any char except `/`, `?` single char, `**` any dir depth, `!` include excluded, `[abc]` class)
 * **Feature Branch Workflow** = create local *feature* branch from *main*, make many commits, push to remote, pull request, resolve feedback locally/together, resolve merge conflicts to *main*
 * **Fetching** = re-synching from remote repository into local repository
 * **Fork** = on platforms like GitHub, duplicates an existing repository/project along with its full history towards the user's own account
@@ -89,6 +90,7 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
 * [Staging (area)](https://githowto.com/staging_and_committing) (aka **Index** or **Cache**) = logical space/list of files registered for next commit
   * Modified files are not automatically all registered; they have to be deliberately *staged* (thus enabling granular control over committed files)
 * **Stashing** = temporarily saving changes that are not ready to be committed (eg work-in-progress) on the side to be resumed later (eg after some work on other branches)
+* **Submodule** = repository nested inside another one, pinned to a specific commit (recorded in the parent repo, with its URL & path listed in *.gitmodules*)
 * **Tag** = fixed/stable pointer to a specific commit in history (generally for a significant milestone/release; note that tags can have the same name as a branch)
   * **Lightweight Tag** = simple references to specific commits
   * **Annotated Tag** = full Git object with a name & metadata (message, creation date, tagger's info ie name/email/timestamp)
@@ -120,15 +122,15 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
 * `--l(ist)` = list aggregated config parameters
 * `--<scope>` = *system*/*global*/*local* for global/user/repo-wide (default) scope
 * `<section>.<parameter> <value>` = directly set given parameter
-  * Eg `credential.helper = manager(-core)` = remove this line to [avoid opening Credential Manager](https://stackoverflow.com/a/37185202/3559724)
-  * Eg `alias.hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short`
-  * Eg `core.askpass =` (as-is) = disables the OpenSSH credentials popup
-  * Eg `core.safecrlf warn` = makes files with mixed Linux/Windows line endings non-blocking
-  * Eg `http.sslVerify false` = (ideally temporarily) disable SSL certificates
-  * Eg `pull.rebase true` = makes `--rebase` default during `git pull`
-  * Eg `rebase.autoStash true` = makes `--autostash` default during `git pull`
-  * Eg `user.email "a@b.c"` = set user email
-  * Eg `user.name "Koko"` = set user name
+  * `alias.<name> "<command>` = define an alias (eg `alias.hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short`)
+  * `core.askpass =` (as-is) = disables the OpenSSH credentials popup
+  * `core.safecrlf warn` = makes files with mixed Linux/Windows line endings non-blocking
+  * `credential.helper = manager(-core)` = remove this line to [avoid opening Credential Manager](https://stackoverflow.com/a/37185202/3559724)
+  * `http.sslVerify false` = (ideally temporarily) disable SSL certificates
+  * `pull.rebase true` = makes `--rebase` default during `git pull`
+  * `rebase.autoStash true` = makes `--autostash` default during `git pull`
+  * `user.email "<email>"` = set user email
+  * `user.name "<name>"` = set user name
 
 ### Info/Logging
 
@@ -169,7 +171,10 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
   * `--stat` = shows a summary of changed files & insertions/deletions instead of full diff
   * `-- <path>` = shows only changes to specified file/path
 * `git status` = information about the working tree state (staged changes, unstaged changes, untracked files)
-  * `--s(hort)` = compact 1 line per file (eg `??` = untracked) instead of verbose output
+  * `--ignored[=<mode>]` = also shows ignored files (`traditional` default, `matching` = ignore-pattern matches, `no` = none)
+  * `--s(hort)` = compact 1 line per file (eg `!!` ignored, `??` = untracked) instead of verbose output
+  * `--u(ntracked-files)[=<mode>]` = untracked files (`no`, `normal` = default if omitted, `all` = default for `-u`, expands untracked/ignored dirs, eg `-uall`)
+  * Eg `git status --ignored -s -uall` = compact list of all modified, untracked & ignored files (expanding dirs)
 
 ## Local
 
@@ -207,7 +212,12 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
   * `<commit1>..<commit2>` = range (excludes `<commit1>`)
   * `-x` = appends origin hash to the commit message
   * `--continue`/`--abort` = after/instead of resolving conflicts
-* `git clean -fdx` = deletes all gitignored/untracked files (add `-n` option to preview but not do) (**warning**: destructive)
+* `git clean` = deletes untracked files (**warning**: destructive)
+  * `-d` = also deletes untracked directories
+  * `-f` = force, mandatory by default (`clean.requireForce`)
+  * `-n` = dry run, previews without deleting
+  * `-x` = also deletes gitignored files (eg `node_modules`, build output), `-X` deletes only those
+  * `-fdx` = typical combo to reset working tree to a pristine checkout
 * `git commit` = when a message is not provided, the default text editor is launched and its result fed as message
   * `-m "<message>"`
   * `-a` = stages all (already/previously) tracked files then commit in one go
@@ -253,6 +263,14 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
     * `-a` = include ignored files
     * `-m` (`--message`) = includes a message
     * `-u` (`--include-untracked`) = include (new) untracked files
+* `git submodule` = manages nested repositories
+  * `add <URL> [<path>]` = adds a submodule (updates *.gitmodules* & stages it)
+  * `foreach <command>` = runs a shell command in each submodule
+  * `status` = shows checked-out commit of each submodule
+  * `update` = checks out commit recorded by parent repo in each submodule
+    * `--init` = initializes not-yet-initialized submodules first
+    * `--recursive` = also handles nested submodules
+    * `--remote` = uses latest commit of submodule's remote branch instead of recorded one
 * `git switch` = switch to (or create) a specific branch or commit
   * `<branch>` = switches to branch (by moving HEAD to (latest commit of) that branch), or does nothing if already on that branch
   * `-` (with hyphen === `@{-1}`) = switch to previous branch (more precisely the previous location in *HEAD* reflog, non-destructive)
