@@ -2,12 +2,13 @@
 
 ## Quick Tips
 
-* Download a YouTube ad = right-click > copy debug info > *addocid*
 * Update frequently to fix download issues
+* Download a YouTube ad = right-click > copy debug info > *addocid*
+* Download a YouTube thumbnail at `https://img.youtube.com/vi/<video_id>/maxresdefault.jpg`
+* FFmpeg can often times be used directly to **download** & merge video streams from playlists
 * [Subreddit](https://www.reddit.com/r/youtubedl)
 * [Set up cookies login](https://www.reddit.com/r/youtubedl/wiki/cookies)
 * [Troubleshoot 403 Forbidden](https://www.reddit.com/r/youtubedl/wiki/errors-403forbidden)
-* FFmpeg can often times be used directly to **download** & merge video streams from playlists
 * [Downloading segmented video from Vimeo](https://gist.github.com/alexeygrigorev/a1bc540925054b71e1a7268e50ad55cd?permalink_comment_id=4366460#gistcomment-4366460)
   * find *master.json* in browser console network
   * change *json* to *mpd* (remove `base64_init=1` but keep `query_string_ranges=1`, so `master.mpd?query_string_ranges=1`)

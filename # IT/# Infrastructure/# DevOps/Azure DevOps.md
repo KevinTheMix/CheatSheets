@@ -25,7 +25,7 @@
 * **Overview** = project summary/dashboard, wiki, teams & their members/permissions
 * **Boards** = work items (epics/features/user stories/tasks/bugs), sprints/backlog, kanban boards, queries
 * **Repos** = Git repos browsing, branches, commits, pull requests, tags, branch policies
-* **Pipelines** = build (CI) pipelines, classic Releases (CD), environments, task groups, deployment groups, library (variable groups/secure files)
+* **Pipelines** = build (CI) pipelines, "classic" Releases (CD), environments, task groups, deployment groups, library (variable groups/secure files)
   * *Pipelines* (CI) = fetch sources from Git, restore dependencies, compile/build, run tests, produce an artifact (.zip, .dlls, Dockr image, etc)
     * *Edit > (vertical) … > Triggers > YAML > Get sources > Select a source* = change Service connection to primary source repo (from which ADO obtains YAML pipeline file itself, which can reference other endpoints)
   * *Releases* (CD) = takes built artifact, design stages visually to deploy it to environments with approvals/gates/variables (now refered to as "Classic Release", as opposed to configuring multi-stages YAML pipelines recommended by Microsoft)

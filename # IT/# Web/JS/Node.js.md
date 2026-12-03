@@ -50,8 +50,8 @@ Both NPM and Webpack (written in JS) are part of Node.js ecosystem and therefore
 
 * `NODE_EXTRA_CA_CERTS=<path>` = PEM file of extra CA certificates trusted on top of Node's bundled Mozilla store (read once at startup)
   * Eg for a corporate TLS-inspecting proxy (*Zscaler*) re-signing HTTPS, else `SELF_SIGNED_CERT_IN_CHAIN` / `fetch failed`
-* `NODE_USE_SYSTEM_CA=1` = trust the OS certificate store (Windows/macOS/Linux) instead of only the bundled one (Node 22.15+/23.8+, same as `--use-system-ca`)
-  * No need to export/maintain a PEM file, so preferable to `NODE_EXTRA_CA_CERTS` when the OS already trusts the corporate CA
+* `NODE_USE_SYSTEM_CA=1` = trust OS certificate store (Windows/macOS/Linux) instead of only bundled one (Node 22.15+/23.8+, same as `--use-system-ca`)
+  * No need to export/maintain a PEM file, so preferable to `NODE_EXTRA_CA_CERTS` when OS already trusts corporate CA
   * Applies to all Node-based tools (*npm*, MCP servers, etc)
 
 ## API

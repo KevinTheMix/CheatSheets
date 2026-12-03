@@ -444,7 +444,7 @@ Returned by libraries such as SQL libraries (eg `fetchone()` & `fetchall()`).
 
 #### Dictionary
 
-* `{}` = empty dictionary (not a set)
+* `{}` = empty dictionary (not a set), counts as falsy
 * `{key:value}` = **dict**ionary
 * `dict(k1=v1, k2=v2, …)`
 * `dic[key]` = get value (raises a *KeyError* if key not present)

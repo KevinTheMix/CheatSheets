@@ -13,8 +13,8 @@ Saves its data in a .kdbx file, that can be published to the cloud, as long as i
 
 ## Glossary
 
-* **KeePass 1.x** = C++ basis, stores DB in KDB database format (_.kdb_ extension)
-* **KeePass 2.x** = C# basis, stores DB in KDBX database format (_.kdbx_ extension), includes extra features (Windows user account, remote/shared DB editing, many plugins)
+* **KeePass 1.x** = C++ basis, stores DB in KDB database format (*.kdb* extension)
+* **KeePass 2.x** = C# basis, stores DB in KDBX database format (*.kdbx* extension), includes extra features (Windows user account, remote/shared DB editing, many plugins)
 * **Keepass2Android** = Android
 * **KeePassDX** = FOSS KeePass fork designed for Android, writen in Kotlin/Java/C
 * **KeePassX** = FOSS cross-platform (runs natively on Linux/macOS/Windows) KeePass clone written in C++/Qt libraries, no longer developed (since 2021)
@@ -22,27 +22,30 @@ Saves its data in a .kdbx file, that can be published to the cloud, as long as i
 
 ## API
 
-* File > _Database Settings…_ > Security > _Iterations_ = 10000077 (depends on the DB file itself)
-* Tools > _Generate Password…_
-  * Length = 20 characters
-  * Upper-case, Lower-case, Digits, Underline (`_`)
-  * Special
-    * include `%!&@#~$*`
-    * include `!&@#~$*`
-    * include `#$`
-  * Brackets
-* Tools > Options
-  * Security > _Lock workspace after global user inactivity (seconds)_
-  * Interface (1) > _Minimize to tray instead of taskbar_
-  * Interface (1) > _Esc keypress in main window_
-  * Advanced > _Automatically save when/after …_
+* **File** > *Database Settings…* > *Security*
+  * *Key transformation* = Argon2id > Argon2d > AES-KDF (from best to worse)
+  * *Iterations* = 10000077 (depends on the DB file itself)
+* **Tools**
+  * *Generate Password…*
+    * Length = 20 characters
+    * Upper-case, Lower-case, Digits, Underline (`_`)
+    * Special
+      * include `%!&@#~$*`
+      * include `!&@#~$*`
+      * include `#$`
+    * Brackets
+  * *Options*
+    * Security > *Lock workspace after global user inactivity (seconds)*
+    * Interface (1) > *Minimize to tray instead of taskbar*
+    * Interface (2) > *Esc keypress in main window*
+    * Advanced > *Automatically save when/after …*
 
 ## [Plugins](https://keepass.info/plugins.html)
 
-Place plgx plugin files in _C:\Program Files\KeePass Password Safe 2\Plugins_
+Place plgx plugin files in *C:\Program Files\KeePass Password Safe 2\Plugins*
 
-* [Kee](https://www.kee.pm) = browsers extension performing DOM manipulation to generate, save & auto-fill passwords (requires _KeePassRPC_)
+* [Kee](https://www.kee.pm) = browsers extension performing DOM manipulation to generate, save & auto-fill passwords (requires *KeePassRPC*)
 * [KeePassRPC](https://keepass.info/plugins.html#keepassrpc) = Used to communicate with the FireFox extension
 * [KeeOtp2](https://github.com/tiuub/KeeOtp2) = 2FA (TOTP) for KeePass (desktop)
 * [Keepass apps for Android](https://github.com/PhilippC/keepass2android/blob/master/docs/Comparison-of-Keepass-apps-for-Android.md)
-  * _Keepass2Android_ vs _Keepass2Android Offline_ (both have built-in TOTP)
+  * *Keepass2Android* vs *Keepass2Android Offline* (both have built-in TOTP)

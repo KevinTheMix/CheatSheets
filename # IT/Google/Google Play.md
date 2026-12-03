@@ -50,6 +50,7 @@ Google's Android app store.
 * **Free app** = app with no upfront download price (it can still sell **one-time products & subscriptions**, à la free-mium)
   * Paid → free is allowed, but once offered for free, an app cannot become paid again (create a new app with a new package name to charge upfront)
 * **Google Play Billing** = Play billing system for in-app digital products & subscriptions
+* **In-app purchase** (IAP) = purchase of digital content/features made inside an app via Google Play Billing (one-time products or subscriptions, not physical goods)
 * **Installment subscription** = subscription with required recurring payments over a commitment period (available only in some countries)
 * **Merchant account** = Google Payments Center profile linked to a Play developer account to receive payments from paid apps, one-time products & subscriptions
 * **Non-consumable product** = one-time product that grants a lasting entitlement, such as a permanent feature unlock

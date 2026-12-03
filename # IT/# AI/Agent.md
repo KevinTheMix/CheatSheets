@@ -9,8 +9,8 @@ Agent = LLM + persistent local memory/storage + tools to give it capabilities + 
 * Provide concrete examples rather than abstract principles (show, don't tell)
 * Submit whole screenshots instead of painfully describing UI for troubleshooting
 * *Let ChatGPT write it*, *Shit in, shit out*, *How hard can it be?* -- William Verhaeghe
+* [Build an MCP server](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server)
 * [OpenAI: Proximal Policy Optimization](https://openai.com/blog/openai-baselines-ppo) = reinforcement learning
-* Product-specific notes: [Claude](Claude.md), [GitHub Copilot](GitHub%20Copilot.md)
 * Architecture: IDE extension <-> harness (MCP host, with one MCP client per MCP server) <-> LLM
   * LLM only requests tool calls via (structured JSON) text, the harness executes them (built-in tools or MCP)
 * Sub-agents help with context isolation (do not pollute parent), parallelism, independent review (fresh unbiased context), specialization (eg narrower toolset), but add overhead for simple tasks or continous reasoning chains
