@@ -115,18 +115,20 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
 
 * `git <command> --help` = opens local HTML manual page (or `man git-<command>` on Unix)
 * `git svn clone <URL>` = clone SVN repository
+* `git rev-parse --show-object-format` = prints hash algorithm (*sha1* or *sha256* if Git 2.25+)
 
 ### Configuration (`git config`)
 
 * `--edit` = open target config file in default editor (itself defined at User scope under *core.editor* parameter)
 * `--l(ist)` = list aggregated config parameters
-* `--<scope>` = *system*/*global*/*local* for global/user/repo-wide (default) scope
+* `--<scope>` = *local* (repo, default when writing) > *global* (user) > *system* (machine)
 * `<section>.<parameter> <value>` = directly set given parameter
   * `alias.<name> "<command>` = define an alias (eg `alias.hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short`)
   * `core.askpass =` (as-is) = disables the OpenSSH credentials popup
   * `core.safecrlf warn` = makes files with mixed Linux/Windows line endings non-blocking
   * `credential.helper = manager(-core)` = remove this line to [avoid opening Credential Manager](https://stackoverflow.com/a/37185202/3559724)
   * `http.sslVerify false` = (ideally temporarily) disable SSL certificates
+  * `init.defaultBranch <name>` = set default branch name (eg *main* to match GitHub instead of default git *master*)
   * `pull.rebase true` = makes `--rebase` default during `git pull`
   * `rebase.autoStash true` = makes `--autostash` default during `git pull`
   * `user.email "<email>"` = set user email

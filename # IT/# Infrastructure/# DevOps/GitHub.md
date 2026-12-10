@@ -5,11 +5,12 @@ GitHub is a web platform hosting (mostly software) projects using Git.
 ## Quick Tips
 
 * Uploading an (existing) local repo to GitHub:
-  1. create a repo on GitHub (via web GUI or [CLI](<#cli>))
-  2. add a remote using the URL provided by GitHub on creation (eg `git remote add origin "https://github.com/{user}/{repository}"`)
-  3. push local onto remote repo (eg `git push origin master`)
-* Set repo/global e-mail to [GitHub e-mail](https://github.com/settings/emails) (or use anonymous one if enabled)
+  1. Create a repo on GitHub (via web GUI or [CLI](<#cli>))
+  2. Add a remote using the URL provided by GitHub on creation (eg `git remote add origin "https://github.com/{user}/{repository}"`)
+  3. Push local onto remote repo (eg `git push -u origin master`)
+* Set user & e-mail (to [GitHub e-mail](https://github.com/settings/emails)) if not yet defined at global-level
 * If a **README** file is present in the repo, its content gets displayed (with homonyms priority: *README.md* > *README* > *README.txt*)
+* Run `git config --global init.defaultBranch main` to change default local branch (from *master*) to match GitHub's *main*
 
 ## Glossary
 

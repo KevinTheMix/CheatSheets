@@ -252,6 +252,7 @@ From Dart's point of view, Flutter is actually a package like any other (ie it's
 * **universal_platform** (*@gskinner.com*) = platform detection (eg *isAndroid*, *isWeb*, *isWindows*) that works for web (unlike *dart.io.Platform* at the time)
 * **uuid** (*@yuli.dev*) = generate UUIDs
 * **version** (*@dart.ninja*) = parse & compare semantic versions
+* **widgetbook** (*@widgetbook.io*) = catalogs widgets in an app so they can be viewed/shared in isolation
 * **window_size** (-) = gets/sets desktop (Linux/macOS/Windows) apps window size (also see **desktop_window** package)
 
 * Animated Containers

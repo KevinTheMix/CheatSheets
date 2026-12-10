@@ -5,6 +5,10 @@ Agent = LLM + persistent local memory/storage + tools to give it capabilities + 
 ## Quick Tips
 
 * Don't create skills yourself
+* Be specific not general
+  * Bad = *I'm using Firefox Developer edition and want to change the blue icon back to the orange/red icon*
+  * Good = *In Firefox Developer Edition on Windows, is there a built-in setting to change the app icon?*
+  * Best = *In Firefox Developer Edition on Windows, is there a built-in setting to change the app icon? Check the recent release notes*
 * Configure Agents with specific subset of tools
 * Provide concrete examples rather than abstract principles (show, don't tell)
 * Submit whole screenshots instead of painfully describing UI for troubleshooting

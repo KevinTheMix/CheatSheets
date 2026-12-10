@@ -88,4 +88,5 @@ Google's Android app store.
   * *Paramètres avancés*
 * *Surveiller et améliorer*
 * *Accroître le nombre d'utilisateurs*
+  * *Présence sur le Play Store* > *Fiches Play Store* > *Modifier la fiche par défaut* = modify app icon
 * *Monétiser avec Play*

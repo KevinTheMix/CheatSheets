@@ -14,6 +14,8 @@
   * Claude Code was designed as a CLI to be future-proof & agnostic of any particular currently popular IDE solution
 * [Google Workspace Marketplace: Claude](https://workspace.google.com/u/1/marketplace/app/claude/12459801340?hl=fr&pageId=none) = draft/edit/read Google Docs, Sheets and Slides
 * [u/Sictir1: My full Claude Code setup after months of daily use — context discipline, MCPs, memory, subagents](https://www.reddit.com/r/claude/comments/1spef7j)
+* Use asynchronous [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) to cut down API costs by 50%
+* Use Prompt caching to save tokens by reusing shared prompts between API calls
 
 ## Glossary
 
