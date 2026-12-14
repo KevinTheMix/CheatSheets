@@ -3,6 +3,7 @@
 ## Quick Tips
 
 * Firefox supports full application-layer SOCKS4/SOCKS5 proxy protocol
+* [Copy Link to Highlight](https://connect.mozilla.org/t5/ideas/copy-link-to-highlight/idi-p/16058) = appends `#:~:text=` URL suffix to highlight some text
 * You can block requests to URL or domains, which is useful to debug OAuth callbacks and obtain a one-time authorization code without consuming it immediately
 * Cannot screenshot tweets because of too long titles or special characters => either use Copy instead, or shorten title via Console `document.title = "tweet"`
 

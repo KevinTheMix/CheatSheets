@@ -60,7 +60,7 @@ Agent = LLM + persistent local memory/storage + tools to give it capabilities + 
   * Eg Claude: *Reading the docx skill to understand best practices for creating a Word document*
   * See [Agent Skills](https://agentskills.io) open standard, by Anthropic
 * **Tool** = built-in/MCP/IDE extension-provided discrete granular capabilities (eg browse web)
-* **Zero/One/Few-shot Learning** = providing zero, one or a few examples in the model context before asking it to perform a task
+* **Zero-Shot/One-Shot/Few-shot Learning** = providing zero, one or a few examples to model context before asking it to perform a task
 
 ### Tools
 
@@ -80,6 +80,8 @@ Agent = LLM + persistent local memory/storage + tools to give it capabilities + 
   * [Me And Claude Are in Love With MGREP for 250% Better Results](https://medium.com/coding-nexus/6357351eaac0)
 * [Ollama](https://ollama.com) = run llama2 (uncensored) & other models (Mistral)
 * **OpenCode** = FOSS agent that provides planning capabilities, tools, UI, context, and ability to use any LLM (via API Key), originally designed for terminals
+* **Paperclip** = Node.js server and React UI that orchestrates a team of AI agents to run a business, wrapping each agent in a company structure
+  * [Not recommended](https://www.reddit.com/r/aisolobusinesses/comments/1s9gfma)
 * **Perplexity** = AI-powered web search/answer angine (added as an option in Firefox search bar)
 * *Playwright MCP* = MCP server providing automated web designing capabilities (eg open a browser, click buttons, fix CSS visually) via any MCP client
 * [PrivateGPT](https://github.com/imartinez/privateGPT) = interact with your documents using the power of GPT, 100% privately
