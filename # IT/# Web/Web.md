@@ -24,7 +24,7 @@
 * **Text Fragment** (`#:~:text=`) = (browser-specific) URL suffix to search & highlight a given string (if present) on web page
 * **URL Rewriting** = rewrite a URL (eg turn GET parameters into URL fragments)
 * **URL Slug** = human-readable last part of a URL address explaining its content as a non-technical ID
-* **WebDAV** = HTTP extension methods on resources (*COPY*, *LOCK*, *MOVE*)
+* **WebDAV** (Web Distributed Authoring and Versioning) = adds extension methods on top of HTTP for remote authoring and filesystem-like operations on resources (eg *COPY*, *LOCK*, *MOVE*)
 * **Web Components** = features supporting a standard web component model, allowing encapsulation & interoperability of HTML elements (Custom Elements, Shadow DOM, HTML Templates)
 * [Web Standard Project](https://www.webstandards.org) (WaSP) = was a web standardization (accessibility, uniformity) effort
   * **Acid3** = web test oage checking web browser's compliance with various web standards

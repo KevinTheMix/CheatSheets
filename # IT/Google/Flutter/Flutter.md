@@ -258,6 +258,10 @@ Features:
 
 Use commands with either long/short names (eg `flutter --option=value` or just `flutter -o value`).
 
+* `--dart-define=<VAR>=<value>` (for `build`/`run`/`test` commands) = define a compile-time constant (eg `BUILD_MS=$(date +%s000)`)
+  * Read via `int|String.fromEnvironment('<VAR>', defaultValue: <value>)`
+  * Not a process environment variable: value is baked into binary at compile time (not read from device env at runtime)
+  * [Read This Before Using --dart-define in Your Flutter Build](https://medium.com/@ogbonnaijeoma871/d464159d96e4) = don't store sensitive information here
 * `flutter --version`
 * `flutter analyze` = inspect code and display all infos/warnings/errors
 * `flutter build <appbundle|apk|ios|web|windows>` = build towards platform
@@ -268,9 +272,6 @@ Use commands with either long/short names (eg `flutter --option=value` or just `
     * *canvaskit* & *skwasm* both draw to a single HTML `<canva>`, can handle complex visual games/presentations
     * *html* maps component to native HTML/CSS/JS elements (eg images as `<img>`), can handle basic CSS animations, better for SEO
   * `--build-name=<x.y.z>` & `--build-number=<n>` = override build version (name) & build number, respectively
-  * `--dart-define=<VAR>=<value>` = define a compile-time constant (eg `BUILD_MS=$(date +%s000)`, read via `int|String.fromEnvironment('<VAR>', defaultValue: <value>)`)
-    * Not a process environment variable: value is baked into binary at build time (not read from device env at runtime)
-    * [Read This Before Using --dart-define in Your Flutter Build](https://medium.com/@ogbonnaijeoma871/d464159d96e4) = don't store sensitive information here
   * `--extra-gen-snapshot-options=<options>` = pass raw options to Dart AOT compiler (*gen_snapshot*) as last compile step (with optional obfuscation) of a profile/release build (ie not used in debug)
     * `--save-obfuscation-map=<file>` = Dart symbol obfuscation map (ie original/obfuscated name pairs, eg *obfuscation.map.json*, needed by Sentry's `dart_symbol_map_path`)
   * `--no-shrink` = disable R8 (Android) to check whether release-only crashes come from it (else add keep rules, see [Android Gradle Plugin](<../Android Gradle Plugin.md>))

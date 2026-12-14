@@ -10,7 +10,10 @@
 
 ## Glossary
 
+* *.cjs* = JavaScript file explicitly treated as a CommonJS module (`require()` / `module.exports`) by Node.js/tooling, regardless of *package.json* `"type"` (counterpart to *.mjs*)
+* *.mjs* = JavaScript file explicitly treated as an ECMAScript module (`import` / `export`) by Node.js/tooling, regardless of *package.json* `"type"` (counterpart to *.cjs*)
 * **Bracket notation** = accessing an object's property/method via a string expression (eg `object[expression]`) rather than a dot notation (eg `object.property`)
+* **CommonJS** (CJS) = synchronous JavaScript module system (`require()` / `module.exports`) originally adopted by Node.js, largely superseded by ECMAScript modules (ESM)
 * [Computed Property Names](https://tylermcginnis.com/computed-property-names) = use expression result (string) as property name (eg `['koko']='kontan';` creates the object `{ koko: 'kontan' }`)
 * **Destructuring** = unpack an array or object into distinct variables (in original order, eg `[first, second] = array` or `{ first, second } = obj`, ignoring leftovers eg `[first] = array`)
 * **EventSource** JavaScript API = server-sent event (eg for social media status updates, news feeds, sending data to client IndexDB or web storage)
@@ -20,15 +23,15 @@
 * **Rest** (Parameter, left-hand side) = collects multiple values into one (smaller or equal) array/object (eg `[first, ...rest] = array` or `f(...args)`)
 * **Spread** (Operator/Syntax, right-hand side) = expands an iterable into individual values (eg `[...array, 4, 5, 6]`)
   * Shallow Copying = creates a copy of root-level an array or object (eg `copy = [...array]` or `copy = {...obj}`)
-  * Eg `const koko = {...a, ...b}` = combining multiple objects enumerable properties (latest overriden property wins eg in this case _b_'s)
+  * Eg `const koko = {...a, ...b}` = combining multiple objects enumerable properties (latest overriden property wins eg in this case *b*'s)
 * **Strict Mode** = safer JS mode (via `"use strict";`) that prevents bad/sloppy code (eg implicit global variables, throws errors instead of failing silently)
 * **XMLHttpRequest** = interact with servers, without reloading the full page (used extensively by **AJAX**)
 
 ## API
 
-* `??=` = nullish coalescing assignment operator (assigns a value only if variable is _null_ or _undefined_)
+* `??=` = nullish coalescing assignment operator (assigns a value only if variable is *null* or *undefined*)
 * `||=` = logical OR assignment operator (assigns a value if it is falsy, eg `a ||= b` equates to `if(!a) a=b;`)
-* `undefined` = a variable exists but currently has no value (eg declared but not assigned, or assigned _undefined_ literal)
+* `undefined` = a variable exists but currently has no value (eg declared but not assigned, or assigned *undefined* literal)
 * `typeof(variable)` = (name of) type of variable
 * Object (note: in JS/JSON, objects are maps/dictionaries)
   * `Object.create(proto)` = create a new object using a specific prototype (or even null in which case it has no prototype)
@@ -40,15 +43,15 @@
   * `obj.hasOwnProperty(prop)` = legacy alternative to `Object.hasOwn()`
 * Variable declaration
   * `const` = block-scoped, cannot be reassigned, must be initialized (for objects/arrays, reference is const but content can change)
-  * `let` (_default, modern, recommended_) = block-scoped, can be reassigned, not hoisted
-  * `var` (_legacy, avoid_) = function-scoped, hoisted, can be redeclared
+  * `let` (*default, modern, recommended*) = block-scoped, can be reassigned, not hoisted
+  * `var` (*legacy, avoid*) = function-scoped, hoisted, can be redeclared
   * Implicit global (eg `x = 123`) = creates a global variable (dangerous, error-prone, forbidden in strict mode)
 
 ### [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)
 
 * `Number(rgb).toString(16)` = display as Hexadecimal using [Number.prototype.toString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toString)
 * `**` = power
-* `+<expression>` = converts any compatible expression to number (_NaN_ if not possible)
+* `+<expression>` = converts any compatible expression to number (*NaN* if not possible)
 
 ### Conditions & Flow
 
@@ -91,7 +94,7 @@
 * `.push(items)` = adds item(s) to end of array & returns new length
 * `.reduce((accu, next) => acc + cur)` = aggregate/accumulate
 * `.shift()` = pops first element of an array & returns it
-* `.slice([start], [end])` = returns new array with values from _start_ (default 0, can be negative to start backwards from end) to _end_ (default array/string length)
+* `.slice([start], [end])` = returns new array with values from *start* (default 0, can be negative to start backwards from end) to *end* (default array/string length)
   * Can be used without arguments to realize an array shallow copy
 * `.splice(start, [deleteCount, items])` = add/remove/replace item(s) & returns removed items
 * `.unshift(items)` = adds item(s) to beginning of array & returns new length
@@ -113,7 +116,7 @@ Stores key-value pairs, keeps insertion order.
 ### OO
 
 * [Get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get) = getter method
-* `delete object.property` = removes a property from an object (different from setting it to _null/undefined_ after which property still exists)
+* `delete object.property` = removes a property from an object (different from setting it to *null/undefined* after which property still exists)
 
 ### Events
 
@@ -164,8 +167,8 @@ See <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statement
 ## [Extensions](https://www.npmjs.com/package)
 
 * **Adonis.js** = Typescript-oriented backend framework
-* **Alpine.js** = HTML-centric tiny _JavScript_ framework (presented as "Tailwind for JavaScript", with jQuery-like effects)
-* **Astro** = builds/pre-renders JS-powered apps into static HTML pages with less client-side JS (à la _Hugo_ or _Jekyll_), but with ability to render/hydrate dynamic JS components
+* **Alpine.js** = HTML-centric tiny *JavScript* framework (presented as "Tailwind for JavaScript", with jQuery-like effects)
+* **Astro** = builds/pre-renders JS-powered apps into static HTML pages with less client-side JS (à la *Hugo* or *Jekyll*), but with ability to render/hydrate dynamic JS components
 * **CodePress** = JavaScript languages syntax highlighter
 * **date-fns** = dates manipulation library
 * **Handlebars.js** = string templating (à la `String.Format`) engine library
@@ -183,10 +186,10 @@ See <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statement
 * **Polymer** = open-source JavaScript library (by Google) for building web applications using Web Components standard model (custom elements, shadow DOM, HTML templates)
 * **Redux** = open-source state management JS library (written in TypeScript)
 * **Socket.IO** = bi-directional client-server communication (via WebSocket or HTTP long-polling as a fallback)
-* **Solid.js** (2018) = lightweight, highly performant, (truely surgically) reactive UI framework, transpiles to _JavaScript_, uses JSX (like React), loved by developers
+* **Solid.js** (2018) = lightweight, highly performant, (truely surgically) reactive UI framework, transpiles to *JavaScript*, uses JSX (like React), loved by developers
 * **Kendo UI** (Telerik) = JavaScript UI library for jQuery, Angular, React & Vue
 * **TodoMVC** = same to-do web application implemented in a variety of JavaScript-affine UI frameworks (eg Angular, React, Vue), to use as guide/examples
-* **WYMeditor** = JavaScript WYSIWYM XHTML editor (_discontinued_)
+* **WYMeditor** = JavaScript WYSIWYM XHTML editor (*discontinued*)
 
 ### jQuery
 

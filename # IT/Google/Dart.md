@@ -49,22 +49,22 @@ The same Dart code can run on multiple platforms (eg mobile/desktop via Flutter,
   * Exceptions exists eg unsafe casting (eg `int? i; int j = i as int`) that's only checked at runtime, or misusing `!` operator
 * **Tear-off** = passing a method via name (à la delegate/pointer, ie not a lambda/anonymous function)
 
-## CLI
+## CLI (`dart`)
 
-* `dart --version`
-* `dart analyze` = code static analyzer that identifies issues (good idea to plug into CI/CD pipeline)
-* `dart compile exe {source}.dart (-o <target>)`
-* `dart create`
+* `--version`
+* `analyze` = code static analyzer that identifies issues (good idea to plug into CI/CD pipeline)
+* `compile exe {source}.dart (-o <target>)`
+* `create`
   * `--force` = override if target directory already exists
   * `--(no-)pub` = runs or not `pub get` after project has been created (default on)
   * `--template` = *cli*, *console* (default), *package*, *server-shelf*, *web*
-* `dart fix` = automatically applies fixes for issues such as:
+* `fix` = automatically applies fixes for issues such as:
   * Those revealed by the static analyzer that have an associated automated solution
   * Deprecated APIs that can be auto-migrated to their newest counterpart
-  * `dart fix --apply` = auto-applies suggested fixes in bulk
-  * `dart fix --dry-run` = preview all suggested auto-fixes
-* `dart format` = code auto-tidy
-* `dart run (<file>.dart)` = run current app (or a specific file)
+  * `--apply` = auto-applies suggested fixes in bulk
+  * `--dry-run` = preview all suggested auto-fixes
+* `format` = code auto-tidy
+* `run (<file>.dart)` = run current app (or a specific file)
 
 ## API
 

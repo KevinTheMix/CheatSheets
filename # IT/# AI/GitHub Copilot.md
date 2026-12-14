@@ -25,7 +25,9 @@ GitHub's AI development platform and agent runtimes, connecting IDE/CLI experien
   * Optional YAML frontmatter can configure name, description, agents (which subagents may be spawned), **tools** (omitted => all default tools), **model** and harness-specific options such as reasoning effort
   * A parent agent can delegate to sub-agents; communication between related agents depends on the harness, available tools and configuration
   * A subagent inherits the parent's agent/model/tools unless you point it at a custom agent
-* **Hook** = Copilot lifecycle command configured to run before/after events such as a tool call
+* **Hook** = lifecycle command in *.github/hooks/* or *~/.copilot/hooks/* (`sessionStart`, `userPromptSubmitted`, `preToolUse`, `postToolUse`, `agentStop`, `sessionEnd`)
+  * Runs any command (`command`/`bash`/`powershell`/`exec`) or HTTP POST with `stdin` JSON, non-zero exits are skipped except `preToolUse` commands which fail-closed (timeouts fail-open)
+  * `stdout` JSON (`{}`/empty = default): `preToolUse` (`permissionDecision` `allow`/`deny`/`ask`, `permissionDecisionReason`, `modifiedArgs`) & `postToolUse` (`modifiedResult`, `additionalContext`)
 * **Instruction** = Copilot *.md* file applied globally, by file pattern, by task relevance or when attached manually (eg *.github/copilot-instructions.md* or **.instructions.md*)
 * **Plugin** = installable Copilot bundle of customizations such as skills, agents, hooks and MCP integrations
 * **Prompt file** = reusable Copilot *.prompt.md* prompt invoked manually; supported by the Local harness (deprecated in favor of skills for Agent Host sessions)

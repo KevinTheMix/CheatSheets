@@ -230,12 +230,18 @@ Collection of modules & packages bundled with Python (ie no need to install).
 
 * **pip(3)** = Python (3) package manager (installed as part of Python environment)
   * `pip freeze` = list packages name & version in a key-value format, usually followed by `> {file}` (eg *requirements.txt*)
-  * `pip (un)install`
-    * `--upgrade-pip` = upgrades itself
+  * `pip install`
+    * `--extra-index-url <url>` = search an additional package index on top of PyPI (unsafe for private packages due to dependency confusion)
+    * `--no-input` = disables interactive prompts (eg user/password input requests), useful for failing fast in non-interactive contexts (eg used by agents)
+    * `--upgrade pip` = upgrades pip itself
     * `-e` = in editable mode
-    * `-r {file}` = install from a requirements file
-    * `"pandas[excel]"` = install current Excel-related stack from PyPI (pandas, openpyxl, xslxwriter)
+    * `-i <url>` (alias `--index-url`) = set base package index URL, replacing default PyPI (`https://pypi.org/simple`, env var `PIP_INDEX_URL`)
+    * `-r <file>` = install from a requirements file
+    * `"pandas[excel]"` = install current Excel-related stack from PyPI (pandas, openpyxl, xlsxwriter)
   * `pip list` = list packages name & version in tab-separated format
+  * `pip uninstall`
+    * `-r <file>` = uninstall all packages listed in a requirements file
+    * `-y` (alias `--yes`) = skip confirmation prompts
 * **py** (Windows Python Launcher) = selects and runs an installed Python version (installed globally in *C:\\Windows\\*)
   * `py` = run the default Python installation
   * `py -3.11 <script>.py` = run a script with Python 3.11

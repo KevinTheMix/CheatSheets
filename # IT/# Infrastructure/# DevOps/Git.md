@@ -330,4 +330,7 @@ In Git all operations are atomic: either they succeed as whole, or they fail wit
 * **Git Credential Manager** (GCM) = provides 2FA capabilities to Git's simple 1FA authentication (mandatory for GitHub & co)
   * Stores logins in Windows Credential Store
   * Replaces the older [Git Credential Manager for Windows](https://github.com/Microsoft/Git-Credential-Manager-for-Windows)
+* `git-filter-repo` = fast Git history rewriting tool (recommended replacement for `git filter-branch` & *BFG Repo-Cleaner*)
+  * Safety rails: refuses to run outside a fresh clone (override with `--force`) & removes `origin` remote to prevent accidental pushes
+  * Purges immediately by default: expires reflogs & runs `git gc --prune=now` (use `--dry-run` to preview, `--partial` to skip cleanup)
 * `gitk` = commit history, branches and tags GUI visualizer

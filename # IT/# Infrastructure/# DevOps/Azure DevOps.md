@@ -23,7 +23,14 @@
 ## Menus
 
 * **Overview** = project summary/dashboard, wiki, teams & their members/permissions
-* **Boards** = work items (epics/features/user stories/tasks/bugs), sprints/backlog, kanban boards, queries
+* **Boards**
+  * *Work items* = flat, filterable list of items (epics/features/user stories/tasks/bugs)
+  * *Boards* = Kanban board tracking backlog items across customizable columns, swimlanes & WIP limits
+  * *Backlogs* = prioritized hierarchy (epics > features > stories) for ordering, forecasting & assigning to sprints
+  * *Sprints* = single-sprint workspace with Taskboard (Kanban-style board for child tasks grouped by parent), sprint Backlog & team Capacity
+  * *Queries* = saved custom filters over work items for search, bulk edits, charts & dashboard widgets
+  * *Delivery Plans* = multi-team roadmap timeline showing deliverables, milestones & cross-team dependencies
+  * *Analytics views* = filtered Boards datasets exposed for Power BI reporting & trend charts
 * **Repos** = Git repos browsing, branches, commits, pull requests, tags, branch policies
 * **Pipelines** = build (CI) pipelines, "classic" Releases (CD), environments, task groups, deployment groups, library (variable groups/secure files)
   * *Pipelines* (CI) = fetch sources from Git, restore dependencies, compile/build, run tests, produce an artifact (.zip, .dlls, Dockr image, etc)
@@ -36,6 +43,8 @@
 * **Artifacts** = package feeds (NuGet/npm/Maven/etc) published from pipelines or pushed manually
 * **Project settings**
   * General > *Notifications* = configure global e-mail notifications
-  * Pipelines > *Service connections*
+  * Pipelines
+    * *Agent pools*
+    * *Service connections*
 * **User settings**
   * *Notifications* = configure personal e-mail notifications

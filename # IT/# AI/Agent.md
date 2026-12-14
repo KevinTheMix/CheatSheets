@@ -1,6 +1,6 @@
 # Agent
 
-Agent = LLM + persistent local memory/storage + tools to give it capabilities + a loop-like process to "run" it and solve complex tasks.
+Agent = LLM + persistent local memory/storage + tools to give it capabilities & interact with systems + a loop-like process to solve complex tasks autonomously.
 
 ## Quick Tips
 
@@ -47,8 +47,8 @@ Agent = LLM + persistent local memory/storage + tools to give it capabilities + 
   * **MCP Server** = separate process (local) or remote service exposing tools (actions), resources (read-only contextual data) & prompts (reusable instruction templates)
     * Server self-describes (no skill needed), it sends tool names/descriptions/input schemas & optional usage instructions on connection, injected by host into model's context
 * **Product Requirement Document** (PRD) = requirements document
-* **Retrieval-Augmented Generation** (RAG) = enables "dumb" retrieval/incorporation of information from external data sources as documents chunked as embeddings indexed in a vector DB, then passed as context to a LLM
-  * A common example: a company might build a RAG system over their internal documentation, so employees can ask questions and get answers based on actual company policies and procedures rather than generic LLM knowledge
+* **Retrieval-Augmented Generation** (RAG) = static (non-agentic) retrieval of external data: documents chunked as embeddings in a vector DB, matched & passed as context to an LLM
+  * Connect AI models to company internal documents/databases to provide context-aware answers (instead of generic LLM knowledge)
   * Preprocessing depends on data type (text as tokens, image as pixel tensors, audio as spectograms/waveforms) and passed forward through a pretrained neural network model
   * Comparison is then achieved via cosine similarity (most common, compares vector direction more so than size), dot product or Euclidean distance
 * **Skill** = reusable on-demand instructions/resources, packaged as a discoverable folder/zip containing a *SKILL.md* & optional files/templates
